@@ -162,6 +162,34 @@
         </p>
       </div>
 
+      <!-- Topic Studio: Choose Genre or Custom Topic -->
+      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-extrabold flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#B5693B] dark:text-[#E7C29B]"></i>
+            Choose Reel Topic
+          </h2>
+          <span id="selectedGenreBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B5693B]/15 text-[#B5693B] dark:text-[#E7C29B]">Auto Mix</span>
+        </div>
+
+        <div id="genreChips" class="flex flex-wrap gap-1.5">
+          <button type="button" data-genre="auto" data-label="Auto Mix" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition btn-espresso">✨ Auto Mix</button>
+          <button type="button" data-genre="mystery" data-label="Mystery / Thriller" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">🕵️ Mystery</button>
+          <button type="button" data-genre="psychology" data-label="Dark Psychology" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">🧠 Psychology</button>
+          <button type="button" data-genre="facts" data-label="Space &amp; Science" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">🚀 Space &amp; Sci</button>
+          <button type="button" data-genre="finance" data-label="Money &amp; Business" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">💰 Money</button>
+          <button type="button" data-genre="history" data-label="Untold History" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">🏛️ History</button>
+          <button type="button" data-genre="lifehacks" data-label="Life Hacks" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">⚡ Life Hacks</button>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="customTopicInput" type="text" placeholder="Optional: type any topic (e.g. Bermuda Triangle pilot story)..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl surface-soft text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#B5693B]" />
+          <button id="btnGenerateTopic" type="button" class="px-4 py-2.5 rounded-2xl btn-caramel text-xs font-extrabold whitespace-nowrap active:scale-[0.98] transition shadow-sm">
+            Generate
+          </button>
+        </div>
+      </div>
+
       <!-- 4 Cleanly Separated 1-Tap Bot Controls -->
       <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
@@ -621,7 +649,16 @@
       renderAll();
     }
 
-    async function triggerWorkflow(workflowFile, label) {
+    let selectedGenre = "auto";
+    let selectedGenreLabel = "Auto Mix";
+
+    function getTopicWorkflowInputs() {
+      const topicEl = document.getElementById("customTopicInput");
+      const topicVal = topicEl ? topicEl.value.trim() : "";
+      return { topic: topicVal, genre: selectedGenre };
+    }
+
+    async function triggerWorkflow(workflowFile, label, inputs = null) {
       if (!state.connected) {
         showToast("Connect GitHub token first in the Connect tab.");
         switchTab("connect");
@@ -629,9 +666,11 @@
       }
       try {
         showToast(`Starting ${label}...`);
+        const payload = { ref: "main" };
+        if (inputs) payload.inputs = inputs;
         await ghFetch(`/actions/workflows/${workflowFile}/dispatches`, {
           method: "POST",
-          body: JSON.stringify({ ref: "main" })
+          body: JSON.stringify(payload)
         });
         showToast(`${label} started! Check AI Queue tab for live status.`);
         setTimeout(() => syncAllLive(true), 4500);
@@ -923,7 +962,29 @@
       document.getElementById("btnOpenQueueQuick").addEventListener("click", () => switchTab("queue"));
 
       // 3 Workflow Triggers
-      document.getElementById("btnRunAudit").addEventListener("click", () => triggerWorkflow("ai_manager.yml", "AI Audit & Strategist"));
+      document.querySelectorAll(".genre-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          selectedGenre = chip.dataset.genre || "auto";
+          selectedGenreLabel = chip.dataset.label || "Auto Mix";
+          document.getElementById("selectedGenreBadge").textContent = selectedGenreLabel;
+          document.querySelectorAll(".genre-chip").forEach((c) => {
+            c.classList.remove("btn-espresso");
+            c.classList.add("surface-soft");
+          });
+          chip.classList.remove("surface-soft");
+          chip.classList.add("btn-espresso");
+        });
+      });
+
+      const runTopicScripts = () => {
+        const inputs = getTopicWorkflowInputs();
+        const label = inputs.topic
+          ? `AI Scripts: "${inputs.topic.slice(0, 28)}"`
+          : `AI Audit (${selectedGenreLabel})`;
+        triggerWorkflow("ai_manager.yml", label, inputs);
+      };
+      document.getElementById("btnRunAudit").addEventListener("click", runTopicScripts);
+      document.getElementById("btnGenerateTopic").addEventListener("click", runTopicScripts);
       document.getElementById("btnRunMaker").addEventListener("click", () => triggerWorkflow("video_maker.yml", "Build AI Videos"));
       document.getElementById("btnRunPublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Publish Instagram Reel"));
       document.getElementById("btnQueuePublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Publish Instagram Reel"));
