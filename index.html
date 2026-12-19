@@ -1,772 +1,1030 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RawVerse AI — 24/7 Instagram Manager</title>
+  <title>RawVerse Studio • AI Instagram Manager</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      --bg: #FAF6F0;
+      --bg-soft: #F2E9DD;
+      --card: #FFFDF9;
+      --card-border: #E6D8C5;
+      --text: #2C1B14;
+      --text-muted: #7C6354;
+      --espresso: #3B2318;
+      --espresso-hover: #2A170F;
+      --caramel: #B5693B;
+      --caramel-soft: #F6E6D6;
+      --pill-bg: #EFE5D8;
+      --dock-bg: rgba(255, 253, 249, 0.92);
+      --input-bg: #FAF6F0;
+    }
+    html.dark {
+      --bg: #160F0C;
+      --bg-soft: #211612;
+      --card: #241914;
+      --card-border: #3B2921;
+      --text: #FAF4EC;
+      --text-muted: #B69E8E;
+      --espresso: #E7C29B;
+      --espresso-hover: #F3D4B3;
+      --caramel: #D68A59;
+      --caramel-soft: #35231A;
+      --pill-bg: #2E2019;
+      --dock-bg: rgba(30, 20, 16, 0.94);
+      --input-bg: #1B120E;
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #090d16;
-      color: #f8fafc;
-      -webkit-tap-highlight-color: transparent;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .ig-gradient {
-      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 52%, #8b5cf6 100%);
+    .surface-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
-    .glass-card {
-      background: rgba(17, 24, 39, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      backdrop-filter: blur(12px);
+    .surface-soft {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--card-border);
+    }
+    .btn-espresso {
+      background-color: var(--espresso);
+      color: #FFFDF9;
+    }
+    html.dark .btn-espresso {
+      color: #1B110D;
+    }
+    .btn-espresso:hover {
+      background-color: var(--espresso-hover);
+    }
+    .btn-caramel {
+      background-color: var(--caramel);
+      color: #FFFDF9;
+    }
+    .btn-caramel:hover {
+      filter: brightness(1.06);
+    }
+    .input-field {
+      background-color: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--caramel);
+    }
+    .dock-bar {
+      background-color: var(--dock-bg);
+      border-top: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+    }
+    .text-muted { color: var(--text-muted); }
+    .pill-inactive {
+      background-color: var(--pill-bg);
+      color: var(--text-muted);
+    }
+    .pill-active {
+      background-color: var(--espresso);
+      color: #FFFDF9;
+    }
+    html.dark .pill-active {
+      color: #1B110D;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen pb-24">
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090d16]/90 backdrop-blur-md">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+<body class="min-h-screen pb-28">
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 dock-bar border-t-0 border-b">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl ig-gradient flex items-center justify-center shrink-0 shadow-lg shadow-pink-500/20">
-          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        <div class="w-10 h-10 rounded-2xl btn-espresso flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">AI Instagram Manager</h1>
-          <p id="headerSubtitle" class="text-xs text-slate-400 truncate">@rawverse.official</p>
+          <h1 class="text-sm font-extrabold tracking-tight truncate">RawVerse Studio</h1>
+          <p id="headerHandle" class="text-[11px] text-muted truncate">@rawverse.official</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnSync" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnSyncTop" title="Sync live data from GitHub" class="px-3 py-2 rounded-2xl surface-soft text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Sync</span>
+          <span>Sync</span>
         </button>
-        <span id="connBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-          Demo Mode
-        </span>
+        <button id="btnThemeToggle" title="Switch Light / Dark Mode" class="p-2 rounded-2xl surface-soft active:scale-95 transition" aria-label="Toggle theme">
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <span id="connPill" class="px-2.5 py-1.5 rounded-2xl text-[10px] font-bold uppercase tracking-wide bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">Demo</span>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
-    <!-- TAB 1: OVERVIEW & CONTROLS -->
-    <section id="tab-overview" class="space-y-4">
-      <!-- Account Stats Row -->
-      <div class="glass-card rounded-2xl p-4">
-        <div class="flex items-center justify-between mb-3">
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+    <!-- TAB 1: HOME (LIVE STATS + 4 CLEAR BOT BUTTONS) -->
+    <section id="tab-home" class="space-y-4">
+      <!-- Account Bento Card -->
+      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
           <div>
-            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Account Snapshot</p>
-            <p id="lastUpdatedText" class="text-xs text-slate-500 mt-0.5">Updated: Sample Preview</p>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-muted">Live Account</p>
+            <p id="lastUpdatedText" class="text-xs text-muted mt-0.5">Connect GitHub to sync live stats</p>
           </div>
-          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 font-medium">
-            24/7 Cloud Bot
-          </span>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">24/7 Cloud</span>
         </div>
+
         <div class="grid grid-cols-3 gap-2.5">
-          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 text-center">
-            <p class="text-[11px] text-slate-400">Followers</p>
-            <p id="statFollowers" class="text-xl font-extrabold mt-0.5 text-white">1</p>
+          <div class="surface-soft rounded-2xl p-3 text-center">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Followers</p>
+            <p id="statFollowers" class="text-xl font-extrabold mt-0.5">—</p>
           </div>
-          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 text-center">
-            <p class="text-[11px] text-slate-400">Total Reels</p>
-            <p id="statMedia" class="text-xl font-extrabold mt-0.5 text-white">4</p>
+          <div class="surface-soft rounded-2xl p-3 text-center">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-muted">IG Posts</p>
+            <p id="statPosts" class="text-xl font-extrabold mt-0.5">—</p>
           </div>
-          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 text-center">
-            <p class="text-[11px] text-slate-400">To Approve</p>
-            <p id="statPending" class="text-xl font-extrabold mt-0.5 text-pink-400">3</p>
+          <div class="surface-soft rounded-2xl p-3 text-center">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-muted">In AI Queue</p>
+            <p id="statQueue" class="text-xl font-extrabold mt-0.5 text-[#B5693B] dark:text-[#E7C29B]">0</p>
           </div>
         </div>
+
+        <p class="text-[11px] text-muted leading-snug">
+          Cleaned your Instagram posts? Tap <strong>AI Audit</strong> below to pull your fresh live post count from Instagram.
+        </p>
       </div>
 
-      <!-- 1-Tap Cloud Bot Controls -->
-      <div class="glass-card rounded-2xl p-4 space-y-3">
+      <!-- 4 Cleanly Separated 1-Tap Bot Controls -->
+      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white flex items-center gap-2">
-            <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+          <h2 class="text-sm font-extrabold flex items-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4 text-[#B5693B] dark:text-[#E7C29B]"></i>
             1-Tap Bot Controls
           </h2>
-          <span class="text-[11px] text-slate-400">Runs on GitHub Cloud</span>
+          <span class="text-[11px] text-muted font-medium">No GitHub needed</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <button id="btnRunAudit" class="w-full py-3 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-600/20">
-            <i data-lucide="brain-circuit" class="w-4 h-4"></i>
-            <span>AI Manager Strategist</span>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnRunAudit" class="p-3.5 rounded-2xl btn-espresso text-left space-y-1 active:scale-[0.98] transition shadow-sm">
+            <div class="flex items-center justify-between">
+              <i data-lucide="scan-search" class="w-5 h-5"></i>
+              <span class="text-[10px] font-bold opacity-75">STEP 1</span>
+            </div>
+            <p class="text-sm font-extrabold leading-tight">AI Audit &amp; Scripts</p>
+            <p class="text-[11px] opacity-80 leading-tight">Refresh IG count + draft 60–90s stories</p>
           </button>
-          <button id="btnRunMaker" class="w-full py-3 px-3.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 active:scale-[0.98] text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow-lg shadow-fuchsia-600/20">
-            <i data-lucide="clapperboard" class="w-4 h-4"></i>
-            <span>Build AI Videos</span>
+
+          <button id="btnRunMaker" class="p-3.5 rounded-2xl btn-caramel text-left space-y-1 active:scale-[0.98] transition shadow-sm">
+            <div class="flex items-center justify-between">
+              <i data-lucide="clapperboard" class="w-5 h-5"></i>
+              <span class="text-[10px] font-bold opacity-80">STEP 2</span>
+            </div>
+            <p class="text-sm font-extrabold leading-tight">Build AI Videos</p>
+            <p class="text-[11px] opacity-85 leading-tight">Render approved scripts to AI Queue</p>
           </button>
-          <button id="btnRunPublish" class="w-full py-3 px-3.5 rounded-xl ig-gradient hover:opacity-95 active:scale-[0.98] text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow-lg shadow-pink-600/20">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Publish Instagram Reel</span>
+
+          <button id="btnRunPublish" class="p-3.5 rounded-2xl surface-soft hover:border-[#B5693B] text-left space-y-1 active:scale-[0.98] transition">
+            <div class="flex items-center justify-between">
+              <i data-lucide="send" class="w-5 h-5 text-[#B5693B] dark:text-[#E7C29B]"></i>
+              <span class="text-[10px] font-bold text-muted">STEP 3</span>
+            </div>
+            <p class="text-sm font-extrabold leading-tight">Publish Reel Now</p>
+            <p class="text-[11px] text-muted leading-tight">Post next MP4 from AI Queue to IG</p>
+          </button>
+
+          <button id="btnOpenQueueQuick" class="p-3.5 rounded-2xl surface-soft hover:border-[#B5693B] text-left space-y-1 active:scale-[0.98] transition">
+            <div class="flex items-center justify-between">
+              <i data-lucide="film" class="w-5 h-5 text-[#B5693B] dark:text-[#E7C29B]"></i>
+              <span id="quickQueueBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#B5693B]/15 text-[#B5693B] dark:text-[#E7C29B]">0 ready</span>
+            </div>
+            <p class="text-sm font-extrabold leading-tight">Open AI Queue</p>
+            <p class="text-[11px] text-muted leading-tight">Preview, download &amp; manage MP4s</p>
           </button>
         </div>
       </div>
 
       <!-- AI Strategy Card -->
-      <div class="glass-card rounded-2xl p-4 space-y-3">
+      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white flex items-center gap-2">
-            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+          <h2 class="text-sm font-extrabold flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
             AI Growth Strategy
           </h2>
-          <button id="btnGoScripts" class="text-xs font-semibold text-pink-400 hover:text-pink-300 flex items-center gap-1">
-            Review Scripts <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <button id="btnGoScripts" class="text-xs font-bold text-[#B5693B] dark:text-[#E7C29B] flex items-center gap-1">
+            Scripts <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
         </div>
-        <p id="strategySummary" class="text-sm text-slate-300 leading-relaxed"></p>
+        <p id="strategySummary" class="text-xs leading-relaxed text-muted"></p>
         <div>
-          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Best Posting Times (IST)</p>
-          <div id="bestTimesContainer" class="flex flex-wrap gap-2"></div>
+          <p class="text-[10px] uppercase tracking-wider font-bold text-muted mb-1.5">Best Posting Times (IST)</p>
+          <div id="bestTimesContainer" class="flex flex-wrap gap-1.5"></div>
         </div>
-        <div>
-          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Focus Rules</p>
-          <ul id="pillarsContainer" class="space-y-1.5 text-sm text-slate-300"></ul>
-        </div>
+        <ul id="pillarsContainer" class="space-y-1.5 text-xs"></ul>
       </div>
     </section>
 
-    <!-- TAB 2: APPROVE SCRIPTS -->
-    <section id="tab-scripts" class="hidden space-y-4">
+    <!-- TAB 2: SCRIPTS PIPELINE (CLEAR 4-STAGE SEPARATION) -->
+    <section id="tab-scripts" class="hidden space-y-3.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
-        <h2 class="text-base font-bold text-white">AI Proposed Scripts</h2>
-        <div class="flex items-center gap-2">
-          <button id="btnCancelAllScripts" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-xs font-semibold text-rose-300 flex items-center gap-1.5 transition">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Cancel All Old
+        <div>
+          <h2 class="text-base font-extrabold">Story Pipeline</h2>
+          <p class="text-[11px] text-muted">Approve → Ready for Video → Video Ready</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnCancelAllScripts" class="px-3 py-1.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-1 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear Old
           </button>
-          <button id="btnOpenNewScript" class="px-3 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-semibold text-white flex items-center gap-1.5 transition">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> New Script
+          <button id="btnOpenNewScript" class="px-3 py-1.5 rounded-2xl btn-espresso text-xs font-bold flex items-center gap-1 transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> New
           </button>
         </div>
       </div>
 
-      <!-- Quick 1-Tap Workflows right inside Scripts tab -->
-      <div class="grid grid-cols-3 gap-2">
-        <button id="btnScriptsStrategist" class="py-2 px-2.5 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i>
-          <span>Strategist</span>
-        </button>
-        <button id="btnScriptsMaker" class="py-2 px-2.5 rounded-xl bg-fuchsia-600/90 hover:bg-fuchsia-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
-          <span>Build Videos</span>
-        </button>
-        <button id="btnScriptsPublish" class="py-2 px-2.5 rounded-xl ig-gradient hover:opacity-95 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-          <span>Publish Reel</span>
-        </button>
+      <!-- Clear 4-Stage Pipeline Filter Pills -->
+      <div id="scriptFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-filter="pending_approval" class="filter-pill px-3.5 py-2 rounded-2xl text-xs font-bold pill-active shrink-0">Needs Approval <span id="cntPending" class="opacity-75 ml-1">0</span></button>
+        <button data-filter="approved" class="filter-pill px-3.5 py-2 rounded-2xl text-xs font-bold pill-inactive shrink-0">Ready for Video <span id="cntApproved" class="opacity-75 ml-1">0</span></button>
+        <button data-filter="video_ready" class="filter-pill px-3.5 py-2 rounded-2xl text-xs font-bold pill-inactive shrink-0">Video Ready <span id="cntReady" class="opacity-75 ml-1">0</span></button>
+        <button data-filter="posted" class="filter-pill px-3.5 py-2 rounded-2xl text-xs font-bold pill-inactive shrink-0">Posted <span id="cntPosted" class="opacity-75 ml-1">0</span></button>
+        <button data-filter="rejected" class="filter-pill px-3.5 py-2 rounded-2xl text-xs font-bold pill-inactive shrink-0">Cancelled</button>
       </div>
 
-      <!-- Filter Pills -->
-      <div id="scriptFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-900 shrink-0">All</button>
-        <button data-filter="pending_approval" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 shrink-0">Needs Approval</button>
-        <button data-filter="approved" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 shrink-0">Approved</button>
-        <button data-filter="video_ready" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 shrink-0">Video Ready</button>
-        <button data-filter="rejected" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 shrink-0">Rejected</button>
-      </div>
+      <!-- Context-aware Action Banner for the active stage -->
+      <div id="stageActionBanner" class="hidden surface-soft rounded-2xl p-3 flex items-center justify-between gap-3"></div>
 
       <!-- Scripts List -->
       <div id="scriptsList" class="space-y-3"></div>
     </section>
 
-    <!-- TAB 3: REELS & RUNS -->
-    <section id="tab-activity" class="hidden space-y-4">
-      <div class="glass-card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white flex items-center gap-2">
-            <i data-lucide="activity" class="w-4 h-4 text-sky-400"></i>
-            Live Bot Activity (GitHub Actions)
-          </h2>
-          <button id="btnRefreshRuns" class="text-xs text-sky-400 hover:text-sky-300 font-medium">Refresh</button>
+    <!-- TAB 3: AI QUEUE & LIVE RUNS -->
+    <section id="tab-queue" class="hidden space-y-4">
+      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold flex items-center gap-2">
+              <i data-lucide="film" class="w-4 h-4 text-[#B5693B] dark:text-[#E7C29B]"></i>
+              AI Video Queue
+            </h2>
+            <p class="text-[11px] text-muted">Live MP4 files inside <code class="font-semibold">ai_queue/</code></p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btnQueueRefresh" class="px-3 py-1.5 rounded-2xl surface-soft text-xs font-bold flex items-center gap-1">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Reload
+            </button>
+            <button id="btnQueuePublish" class="px-3 py-1.5 rounded-2xl btn-espresso text-xs font-bold flex items-center gap-1">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> Publish
+            </button>
+          </div>
         </div>
-        <div id="runsList" class="space-y-2 text-sm"></div>
+        <div id="queueList" class="space-y-2.5"></div>
       </div>
 
-      <div class="glass-card rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-bold text-white flex items-center gap-2">
-          <i data-lucide="bar-chart-3" class="w-4 h-4 text-pink-400"></i>
-          Recent Reels Performance
-        </h2>
-        <div id="reelsList" class="space-y-2.5"></div>
+      <!-- Live GitHub Actions Runs -->
+      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+            Live Cloud Bot Activity
+          </h3>
+          <button id="btnRefreshRuns" class="text-xs font-bold text-[#B5693B] dark:text-[#E7C29B]">Refresh</button>
+        </div>
+        <div id="runsList" class="space-y-2 text-xs"></div>
       </div>
     </section>
 
-    <!-- TAB 4: CONNECT GITHUB -->
-    <section id="tab-settings" class="hidden space-y-4">
-      <div class="glass-card rounded-2xl p-4 space-y-4">
+    <!-- TAB 4: CONNECT (GITHUB SETTINGS) -->
+    <section id="tab-connect" class="hidden space-y-4">
+      <div class="surface-card rounded-3xl p-5 space-y-4 shadow-sm">
         <div>
-          <h2 class="text-base font-bold text-white">Connect Your GitHub Repo</h2>
-          <p class="text-xs text-slate-400 mt-1">
-            Your token stays saved only on your phone's browser. Once connected, tapping Approve or Run controls your live 24/7 bot.
-          </p>
+          <h2 class="text-base font-extrabold">Connect GitHub Bot</h2>
+          <p class="text-xs text-muted mt-1">Your token stays saved only on your device and talks directly to your private GitHub repository.</p>
         </div>
+
         <div class="space-y-3">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="cfgOwner" class="block text-xs text-slate-400 mb-1">GitHub Username</label>
-              <input id="cfgOwner" type="text" value="Keyurmor45" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-500" />
-            </div>
-            <div>
-              <label for="cfgRepo" class="block text-xs text-slate-400 mb-1">Repository Name</label>
-              <input id="cfgRepo" type="text" value="ig-reels-bot" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-500" />
-            </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">GitHub Username</label>
+            <input id="inpOwner" type="text" placeholder="Keyurmor45" class="w-full px-3.5 py-2.5 rounded-2xl input-field text-sm" />
           </div>
           <div>
-            <label for="cfgToken" class="block text-xs text-slate-400 mb-1">GitHub Personal Access Token (PAT)</label>
-            <input id="cfgToken" type="password" placeholder="ghp_... or github_pat_..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-500" />
-            <p class="text-[11px] text-slate-500 mt-1">Create at GitHub Settings → Developer settings → Personal access tokens (needs <code>repo</code> &amp; <code>workflow</code>).</p>
+            <label class="block text-xs font-bold mb-1">Repository Name</label>
+            <input id="inpRepo" type="text" placeholder="ig-reels-bot" class="w-full px-3.5 py-2.5 rounded-2xl input-field text-sm" />
           </div>
-          <div class="flex gap-2.5 pt-1">
-            <button id="btnSaveConnect" class="flex-1 py-2.5 rounded-xl ig-gradient text-white text-sm font-semibold hover:opacity-95 transition">
-              Connect &amp; Sync Live
-            </button>
-            <button id="btnDisconnect" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition">
-              Demo Mode
-            </button>
+          <div>
+            <label class="block text-xs font-bold mb-1">Personal Access Token (Classic: repo + workflow)</label>
+            <input id="inpToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-2xl input-field text-sm" />
           </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button id="btnSaveConnect" class="flex-1 py-3 rounded-2xl btn-espresso text-sm font-extrabold active:scale-[0.98] transition">
+            Save &amp; Sync Live
+          </button>
+          <button id="btnDemoMode" class="px-4 py-3 rounded-2xl surface-soft text-xs font-bold">
+            Demo
+          </button>
         </div>
       </div>
 
-      <div class="glass-card rounded-2xl p-4 space-y-2.5">
-        <h3 class="text-sm font-bold text-white">Required GitHub Repo Secrets</h3>
-        <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
-          <li><strong>GEMINI_API_KEY</strong> — Free key from aistudio.google.com (powers AI strategy &amp; scripts).</li>
-          <li><strong>PEXELS_API_KEY</strong> — Optional free key from pexels.com/api (adds HD vertical stock clips to AI Reels).</li>
-          <li><strong>Already saved:</strong> IG_USER_ID, IG_ACCESS_TOKEN, DRIVE_ROOT_FOLDER_ID, GOOGLE_SERVICE_ACCOUNT_JSON.</li>
-        </ul>
+      <div class="surface-soft rounded-3xl p-4 space-y-1.5 text-xs text-muted">
+        <p class="font-bold text-[var(--text)]">Auto-Viral Part 2 Rule Active</p>
+        <p>Any Part 1 Reel hitting <strong>1,000+ views</strong>, <strong>50+ likes</strong>, or <strong>10+ comments</strong> automatically generates and auto-approves Part 2 into <strong>Ready for Video</strong>.</p>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Mobile Nav -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 border-t border-slate-800 bg-[#090d16]/95 backdrop-blur-md">
-    <div class="max-w-3xl mx-auto grid grid-cols-4">
-      <button data-tab="overview" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-pink-400">
-        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-        <span class="text-[11px] font-semibold">Manager</span>
+  <!-- BOTTOM NAVIGATION DOCK -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 dock-bar">
+    <div class="max-w-xl mx-auto grid grid-cols-4 px-2 py-2">
+      <button data-tab="home" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center gap-0.5 text-[#3B2318] dark:text-[#E7C29B] font-bold">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[11px]">Home</span>
       </button>
-      <button data-tab="scripts" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 relative">
-        <i data-lucide="file-check-2" class="w-5 h-5"></i>
-        <span class="text-[11px] font-medium">Scripts</span>
-        <span id="navPendingDot" class="absolute top-1.5 right-1/4 px-1.5 py-0.2 rounded-full bg-pink-600 text-white text-[10px] font-bold">3</span>
+      <button data-tab="scripts" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center gap-0.5 text-muted relative">
+        <i data-lucide="file-text" class="w-5 h-5"></i>
+        <span class="text-[11px]">Scripts</span>
+        <span id="navBadgeScripts" class="hidden absolute top-0.5 right-4 min-w-[18px] h-[18px] px-1 rounded-full btn-caramel text-[10px] font-bold flex items-center justify-center">0</span>
       </button>
-      <button data-tab="activity" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400">
-        <i data-lucide="activity" class="w-5 h-5"></i>
-        <span class="text-[11px] font-medium">Activity</span>
+      <button data-tab="queue" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center gap-0.5 text-muted relative">
+        <i data-lucide="film" class="w-5 h-5"></i>
+        <span class="text-[11px]">AI Queue</span>
+        <span id="navBadgeQueue" class="hidden absolute top-0.5 right-4 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
       </button>
-      <button data-tab="settings" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400">
-        <i data-lucide="plug-zap" class="w-5 h-5"></i>
-        <span class="text-[11px] font-medium">Connect</span>
+      <button data-tab="connect" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center gap-0.5 text-muted">
+        <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+        <span class="text-[11px]">Connect</span>
       </button>
     </div>
   </nav>
 
-  <!-- Modal: Add / Edit Script -->
-  <div id="scriptModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 p-3">
-    <div class="glass-card w-full max-w-lg rounded-2xl p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+  <!-- NEW / EDIT SCRIPT MODAL -->
+  <div id="scriptModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="surface-card rounded-3xl max-w-lg w-full p-5 space-y-3.5 max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 id="modalTitle" class="text-base font-bold text-white">New AI Reel Script</h3>
-        <button id="btnCloseModal" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <h3 id="modalTitle" class="text-base font-extrabold">Edit Story Script</h3>
+        <button id="btnCloseModal" class="p-1.5 rounded-xl surface-soft"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div class="space-y-2.5">
         <input id="editId" type="hidden" />
         <div>
-          <label for="editTitle" class="block text-xs text-slate-400 mb-1">Reel Title</label>
-          <input id="editTitle" type="text" placeholder="e.g., 3 Gaming Tricks Nobody Knows" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="editHook" class="block text-xs text-slate-400 mb-1">On-Screen Hook (2s)</label>
-            <input id="editHook" type="text" placeholder="WAIT FOR #3..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
-          </div>
-          <div>
-            <label for="editLang" class="block text-xs text-slate-400 mb-1">Voice Language</label>
-            <select id="editLang" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white">
-              <option value="en-IN">English (India)</option>
-              <option value="hi-IN">Hindi (India)</option>
-            </select>
-          </div>
+          <label class="block text-xs font-bold mb-1">Story Title</label>
+          <input id="editTitle" type="text" class="w-full px-3.5 py-2 rounded-2xl input-field text-sm" placeholder="e.g. Cabin 13 • Part 1" />
         </div>
         <div>
-          <label for="editVoiceover" class="block text-xs text-slate-400 mb-1">Voiceover Script (55–85 words)</label>
-          <textarea id="editVoiceover" rows="4" placeholder="Write what the AI voice will speak..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white"></textarea>
+          <label class="block text-xs font-bold mb-1">Opening Hook</label>
+          <input id="editHook" type="text" class="w-full px-3.5 py-2 rounded-2xl input-field text-sm" placeholder="Raat ke 2 baje..." />
         </div>
         <div>
-          <label for="editKeywords" class="block text-xs text-slate-400 mb-1">Stock Video Keywords (Pexels)</label>
-          <input id="editKeywords" type="text" placeholder="neon gaming setup" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+          <label class="block text-xs font-bold mb-1">Voiceover Narration (60–90s)</label>
+          <textarea id="editVoiceover" rows="4" class="w-full px-3.5 py-2 rounded-2xl input-field text-sm"></textarea>
         </div>
         <div>
-          <label for="editCaption" class="block text-xs text-slate-400 mb-1">Instagram Caption</label>
-          <input id="editCaption" type="text" placeholder="Which trick surprised you? Follow for more!" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+          <label class="block text-xs font-bold mb-1">Instagram Caption</label>
+          <textarea id="editCaption" rows="2" class="w-full px-3.5 py-2 rounded-2xl input-field text-sm"></textarea>
         </div>
         <div>
-          <label for="editHashtags" class="block text-xs text-slate-400 mb-1">Hashtags</label>
-          <input id="editHashtags" type="text" placeholder="#indiangaming #gamingclips #reelsindia" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+          <label class="block text-xs font-bold mb-1">Hashtags</label>
+          <input id="editHashtags" type="text" class="w-full px-3.5 py-2 rounded-2xl input-field text-sm" value="#hindistories #mysteryreels #rawverse" />
         </div>
       </div>
-      <div class="flex gap-2 pt-2">
-        <button id="btnSaveScript" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">
-          Save &amp; Approve
-        </button>
-        <button id="btnCancelModal" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-medium">
-          Cancel
-        </button>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="btnCancelModal" class="px-4 py-2.5 rounded-2xl surface-soft text-xs font-bold">Cancel</button>
+        <button id="btnSaveScript" class="px-4 py-2.5 rounded-2xl btn-espresso text-xs font-extrabold">Save &amp; Move to Ready for Video</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[90%] px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl border text-center"></div>
+  <!-- CONFIRM CLEAR OLD SCRIPTS MODAL -->
+  <div id="cancelAllModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center gap-2.5 text-rose-600 dark:text-rose-400">
+        <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+        <h3 class="text-base font-extrabold text-[var(--text)]">Clear Old Scripts?</h3>
+      </div>
+      <p class="text-xs text-muted leading-relaxed">This cancels all currently pending and approved scripts so your next <strong>AI Audit &amp; Scripts</strong> run starts fresh with 60–90s stories.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btnCancelAllDismiss" class="px-4 py-2 rounded-2xl surface-soft text-xs font-bold">Keep</button>
+        <button id="btnCancelAllConfirm" class="px-4 py-2 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO PREVIEW MODAL -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-sm w-full p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <p id="videoModalTitle" class="text-xs font-extrabold truncate">Preview</p>
+        <button id="btnCloseVideo" class="p-1.5 rounded-xl surface-soft"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <video id="videoPlayer" controls playsinline class="w-full rounded-2xl bg-black max-h-[65vh]"></video>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl btn-espresso text-xs font-bold shadow-xl max-w-[90vw] text-center"></div>
 
   <script>
     const DEMO_DATA = {
-      updated_at: "Sample Preview (Connect GitHub for live data)",
-      profile: { username: "rawverse.official", followers: 1, media_count: 4 },
-      recent_reels: [
-        { id: "r1", caption: "01 I Recreated Video Games in Real Life - Part 1", views: 412, reach: 388, likes: 29, comments: 4, shares: 7, saved: 5 },
-        { id: "r2", caption: "02 I Recreated Video Games in Real Life - Part 2", views: 690, reach: 641, likes: 54, comments: 9, shares: 16, saved: 11 }
-      ],
+      updated_at: "Sample Preview",
+      profile: { username: "rawverse.official", followers: 1, media_count: 0 },
       strategy: {
-        summary: "Your multi-part challenge & gaming Reels get higher shares when the first 2 seconds show an instant visual hook. Focus on 30-38s parts with niche gaming/challenge hashtags and a Part 2 profile CTA.",
+        summary: "Your account is clean and ready for 60–90s two-voice 2D animated Hinglish mystery stories. Interactive HAAN/NAHI endings drive comments and automatic Part 2 triggers.",
         best_posting_times_ist: ["12:00 PM", "6:00 PM", "9:00 PM"],
         pillars: [
-          "Put a 5-word yellow hook on screen in seconds 0–3",
-          "Replace #reels #viral with 4-5 niche gaming & challenge hashtags",
-          "End every video with 'Follow @rawverse.official for Part 2'"
+          "Open every Reel with a 3-second glowing HUD mystery hook.",
+          "Switch to a second eerie voice on radio/phone calls to boost watch time.",
+          "Auto-trigger Part 2 at 1,000+ views, 50+ likes, or 10+ comments."
         ]
       },
       scripts: [
         {
           id: "demo_1",
-          title: "Why Pro Gamers Never Use Default Settings",
-          language: "en-IN",
-          hook: "CHANGE THIS SETTING RIGHT NOW",
-          voiceover_script: "90 percent of players lose gunfights because of one default setting they never turn off. First, lower your sensitivity until a full swipe does a clean 180 turn. Second, turn off motion blur so fast peeks stay razor sharp. Third, lock your frame rate so your aim never stutters mid-clutch. Try these three tweaks in your next match and follow RawVerse for Part 2.",
-          search_keywords: "esports gaming setup neon",
-          caption: "Did you already change #2? Follow for Part 2!",
-          hashtags: "#indiangaming #valorantindia #gamingtips #gamingclips #rawverse",
-          why_it_works: "Actionable 3-step gaming tips drive high saves and DM shares.",
-          status: "pending_approval"
+          title: "Cabin 13 • Part 1",
+          hook: "Raat ke 2 baje... 12 cabins the, par call Cabin 13 se aaya!",
+          voiceover_script: "Raat ke 2 baje pahad par sirf 12 cabins the. Night guard Kabir ne wireless radio ON kiya aur Rule 3 yaad kiya...",
+          caption: "Kya Kabir ko darwaza kholna chahiye? HAAN ya NAHI comment karo!",
+          hashtags: "#hindistories #horrorstories #rawverse",
+          status: "pending_approval",
+          created_at: "Today"
         },
         {
           id: "demo_2",
-          title: "The Hardest Real-Life Video Game Challenge",
-          language: "hi-IN",
-          hook: "YE CHALLENGE KOI NAHI JEET PAYA",
-          voiceover_script: "Kya aapne kabhi socha hai agar video game ka sabse mushkil level real life mein banana pade toh kya hoga? Is creator ne poora obstacle course asli mein build kar diya, aur sirf ek galti aapko seedha start par bhej deti hai. Aakhiri round dekh kar aap bhi shock ho jaoge. Part 2 dekhne ke liye abhi RawVerse ko follow karo!",
-          search_keywords: "parkour challenge neon dark",
-          caption: "Kya aap ye challenge try karoge? Part 2 profile par hai!",
-          hashtags: "#hindireels #challenges #viralindia #gamingindia #rawverse",
-          why_it_works: "Hindi curiosity hooks convert Indian Reels viewers into followers fast.",
-          status: "pending_approval"
-        },
-        {
-          id: "demo_3",
-          title: "1 Clutch Mistake That Ruins Your Rank",
-          language: "en-IN",
-          hook: "STOP RELOADING AFTER 1 KILL",
-          voiceover_script: "If you are stuck in low rank, stop hitting reload right after your first kill. Half your bullets are still in the mag, and the second enemy is already swinging you while your gun is down. Hold the angle for two extra seconds, get the free double kill, and reload safely behind cover. Send this to your duo who always dies reloading!",
-          search_keywords: "gamer controller dark room",
-          caption: "Tag your duo who ALWAYS reloads after 1 kill 😂",
-          hashtags: "#valorant #bgmi #gamingmemes #indiangaming #rawverse",
-          why_it_works: "Tag-a-friend CTAs trigger DM shares, Instagram's strongest reach signal.",
-          status: "pending_approval"
+          title: "Lift No. 13 • Part 1",
+          hook: "Building mein sirf 12 floor the... par button 13 khud dab gaya!",
+          voiceover_script: "Raat 11 baje security guard ne lift pakdi, tabhi red counter 13/12 par pahunch gaya...",
+          caption: "Kya aap 13th floor par utarte? Comment karo HAAN ya NAHI!",
+          hashtags: "#hindistories #mysteryreels #rawverse",
+          status: "approved",
+          created_at: "Today"
         }
       ]
     };
 
-    const DEMO_RUNS = [
-      { name: "Auto Publish Instagram Reels", status: "completed", conclusion: "success", created_at: "Today • 1m 4s" },
-      { name: "AI Instagram Manager Strategist", status: "completed", conclusion: "success", created_at: "Demo Preview" },
-      { name: "AI Faceless Video Maker", status: "completed", conclusion: "success", created_at: "Demo Preview" }
+    const DEMO_QUEUE = [
+      { name: "2D_sample_Cabin_13_Part_1.mp4", size: 3020000, path: "ai_queue/2D_sample_Cabin_13_Part_1.mp4", demo: true }
     ];
 
-    let state = {
-      connected: false,
-      owner: "Keyurmor45",
-      repo: "ig-reels-bot",
-      token: "",
-      fileSha: null,
-      activeTab: "overview",
-      filter: "all",
+    const state = {
+      config: { owner: "Keyurmor45", repo: "ig-reels-bot", token: "" },
       data: JSON.parse(JSON.stringify(DEMO_DATA)),
-      runs: JSON.parse(JSON.stringify(DEMO_RUNS))
+      sha: null,
+      queueFiles: JSON.parse(JSON.stringify(DEMO_QUEUE)),
+      runs: [],
+      activeTab: "home",
+      filter: "pending_approval",
+      connected: false,
+      theme: "light"
     };
 
-    function showToast(msg, type = "info") {
+    function applyTheme(mode) {
+      state.theme = mode === "dark" ? "dark" : "light";
+      document.documentElement.classList.toggle("dark", state.theme === "dark");
+      const icon = document.getElementById("themeIcon");
+      if (icon) icon.setAttribute("data-lucide", state.theme === "dark" ? "sun" : "moon");
+      try { localStorage.setItem("rawverse_theme", state.theme); } catch (_) {}
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
-      el.className = "fixed top-16 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[90%] px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl border text-center ";
-      if (type === "success") el.className += "bg-emerald-950/95 border-emerald-500/40 text-emerald-200";
-      else if (type === "error") el.className += "bg-rose-950/95 border-rose-500/40 text-rose-200";
-      else el.className += "bg-slate-900/95 border-slate-700 text-slate-100";
       el.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 3400);
     }
 
-    function saveConfig() {
+    function loadSavedConfig() {
       try {
-        localStorage.setItem("rawverse_mgr_cfg", JSON.stringify({
-          owner: state.owner,
-          repo: state.repo,
-          token: state.token
-        }));
-      } catch (_) {}
-    }
-
-    function loadConfig() {
-      try {
-        const raw = localStorage.getItem("rawverse_mgr_cfg");
+        const savedTheme = localStorage.getItem("rawverse_theme");
+        applyTheme(savedTheme || "light");
+        const raw = localStorage.getItem("ig_manager_gh_cfg");
         if (raw) {
           const parsed = JSON.parse(raw);
-          state.owner = parsed.owner || "Keyurmor45";
-          state.repo = parsed.repo || "ig-reels-bot";
-          state.token = parsed.token || "";
+          state.config = { ...state.config, ...parsed };
         }
-      } catch (_) {}
-      document.getElementById("cfgOwner").value = state.owner;
-      document.getElementById("cfgRepo").value = state.repo;
-      document.getElementById("cfgToken").value = state.token;
+      } catch (_) {
+        applyTheme("light");
+      }
+      document.getElementById("inpOwner").value = state.config.owner || "Keyurmor45";
+      document.getElementById("inpRepo").value = state.config.repo || "ig-reels-bot";
+      document.getElementById("inpToken").value = state.config.token || "";
     }
 
-    function ghHeaders() {
-      return {
-        "Authorization": `Bearer ${state.token}`,
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Content-Type": "application/json"
-      };
+    function saveConfigLocal() {
+      state.config.owner = document.getElementById("inpOwner").value.trim() || "Keyurmor45";
+      state.config.repo = document.getElementById("inpRepo").value.trim() || "ig-reels-bot";
+      state.config.token = document.getElementById("inpToken").value.trim();
+      try { localStorage.setItem("ig_manager_gh_cfg", JSON.stringify(state.config)); } catch (_) {}
     }
 
-    function utf8ToBase64(str) {
+    async function ghFetch(path, options = {}) {
+      const { owner, repo, token } = state.config;
+      if (!token) throw new Error("Add your GitHub token in Connect tab first.");
+      const sep = path.includes("?") ? "&" : "?";
+      const url = `https://api.github.com/repos/${owner}/${repo}${path}${sep}t=${Date.now()}`;
+      const res = await fetch(url, {
+        ...options,
+        cache: "no-store",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`GitHub ${res.status}: ${txt.slice(0, 120)}`);
+      }
+      if (res.status === 204) return null;
+      return res.json();
+    }
+
+    function b64DecodeUnicode(str) {
+      const bytes = Uint8Array.from(atob(str.replace(/\n/g, "")), c => c.charCodeAt(0));
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function b64EncodeUnicode(str) {
       const bytes = new TextEncoder().encode(str);
       let bin = "";
-      bytes.forEach(b => bin += String.fromCharCode(b));
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
       return btoa(bin);
     }
 
-    function base64ToUtf8(b64) {
-      const bin = atob(b64.replace(/\n/g, ""));
-      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      return new TextDecoder().decode(bytes);
-    }
-
-    async function syncFromGitHub() {
-      if (!state.token) {
+    async function syncAllLive(silent = false) {
+      if (!state.config.token) {
         state.connected = false;
         renderAll();
         return;
       }
-      showToast("Syncing live data from GitHub...", "info");
       try {
-        const url = `https://api.github.com/repos/${state.owner}/${state.repo}/contents/manager_data.json`;
-        const resp = await fetch(url, { headers: ghHeaders() });
-        if (resp.status === 404) {
-          state.connected = true;
-          state.fileSha = null;
-          showToast("Connected! Upload manager_data.json or run AI Audit.", "success");
-        } else if (!resp.ok) {
-          throw new Error(`GitHub returned ${resp.status}`);
-        } else {
-          const json = await resp.json();
-          state.fileSha = json.sha;
-          state.data = JSON.parse(base64ToUtf8(json.content));
-          state.connected = true;
-          showToast("Synced live data from GitHub!", "success");
+        if (!silent) showToast("Syncing live data...");
+        // 1. Live manager_data.json
+        const file = await ghFetch("/contents/manager_data.json");
+        state.sha = file.sha;
+        state.data = JSON.parse(b64DecodeUnicode(file.content));
+        state.connected = true;
+
+        // 2. Live ai_queue/ MP4 list
+        try {
+          const qItems = await ghFetch("/contents/ai_queue");
+          state.queueFiles = Array.isArray(qItems)
+            ? qItems.filter(f => f.name && f.name.toLowerCase().endsWith(".mp4"))
+            : [];
+        } catch (_) {
+          state.queueFiles = [];
         }
-        await fetchWorkflowRuns();
+
+        // 3. Live GitHub Actions runs
+        try {
+          const runsRes = await ghFetch("/actions/runs?per_page=8");
+          state.runs = runsRes.workflow_runs || [];
+        } catch (_) {
+          state.runs = [];
+        }
+
+        renderAll();
+        if (!silent) showToast("Synced live!");
       } catch (err) {
         state.connected = false;
-        showToast(`Sync failed: ${err.message}`, "error");
+        renderAll();
+        showToast(err.message);
       }
+    }
+
+    async function saveManagerData(commitMessage) {
+      if (!state.connected) {
+        renderAll();
+        showToast("Saved in Demo Mode (connect GitHub to sync live).");
+        return;
+      }
+      const latest = await ghFetch("/contents/manager_data.json");
+      state.sha = latest.sha;
+      const body = {
+        message: commitMessage,
+        content: b64EncodeUnicode(JSON.stringify(state.data, null, 2)),
+        sha: state.sha
+      };
+      const putRes = await ghFetch("/contents/manager_data.json", {
+        method: "PUT",
+        body: JSON.stringify(body)
+      });
+      if (putRes && putRes.content) state.sha = putRes.content.sha;
       renderAll();
     }
 
-    async function saveToGitHub(commitMsg) {
-      if (!state.connected || !state.token) {
-        showToast("Updated in Demo Mode (connect GitHub to save live).", "info");
-        return;
-      }
-      try {
-        const url = `https://api.github.com/repos/${state.owner}/${state.repo}/contents/manager_data.json`;
-        const body = {
-          message: commitMsg,
-          content: utf8ToBase64(JSON.stringify(state.data, null, 2))
-        };
-        if (state.fileSha) body.sha = state.fileSha;
-        const resp = await fetch(url, {
-          method: "PUT",
-          headers: ghHeaders(),
-          body: JSON.stringify(body)
-        });
-        if (!resp.ok) throw new Error(`Save failed (${resp.status})`);
-        const resJson = await resp.json();
-        state.fileSha = resJson.content.sha;
-        showToast("Saved directly to GitHub!", "success");
-      } catch (err) {
-        showToast(`Could not save to GitHub: ${err.message}`, "error");
-      }
-    }
-
     async function triggerWorkflow(workflowFile, label) {
-      if (!state.connected || !state.token) {
-        showToast(`Demo Mode: Connect GitHub in the Connect tab to run "${label}".`, "info");
-        switchTab("settings");
+      if (!state.connected) {
+        showToast("Connect GitHub token first in the Connect tab.");
+        switchTab("connect");
         return;
       }
-      showToast(`Starting "${label}" on GitHub Cloud...`, "info");
       try {
-        const url = `https://api.github.com/repos/${state.owner}/${state.repo}/actions/workflows/${workflowFile}/dispatches`;
-        const resp = await fetch(url, {
+        showToast(`Starting ${label}...`);
+        await ghFetch(`/actions/workflows/${workflowFile}/dispatches`, {
           method: "POST",
-          headers: ghHeaders(),
           body: JSON.stringify({ ref: "main" })
         });
-        if (!resp.ok) throw new Error(`Workflow dispatch returned ${resp.status}`);
-        showToast(`"${label}" started! Check Activity in ~30s.`, "success");
-        setTimeout(fetchWorkflowRuns, 4000);
+        showToast(`${label} started! Check AI Queue tab for live status.`);
+        setTimeout(() => syncAllLive(true), 4500);
       } catch (err) {
-        showToast(`Failed to trigger ${workflowFile}: ${err.message}`, "error");
+        showToast(`Failed: ${err.message}`);
       }
     }
 
-    async function fetchWorkflowRuns() {
-      if (!state.token) return;
+    async function previewQueueVideo(fileObj) {
+      if (fileObj.demo) {
+        showToast("Connect GitHub to stream real MP4s from your ai_queue/ folder.");
+        return;
+      }
       try {
-        const url = `https://api.github.com/repos/${state.owner}/${state.repo}/actions/runs?per_page=8`;
-        const resp = await fetch(url, { headers: ghHeaders() });
-        if (!resp.ok) return;
-        const json = await resp.json();
-        state.runs = (json.workflow_runs || []).map(r => ({
-          name: r.name,
-          status: r.status,
-          conclusion: r.conclusion,
-          created_at: new Date(r.created_at).toLocaleString()
-        }));
-        renderRuns();
-      } catch (_) {}
+        showToast("Loading MP4 preview...");
+        const { owner, repo, token } = state.config;
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs/${fileObj.sha}`, {
+          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github.raw" }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(new Blob([blob], { type: "video/mp4" }));
+        const player = document.getElementById("videoPlayer");
+        if (player._objUrl) URL.revokeObjectURL(player._objUrl);
+        player._objUrl = url;
+        player.src = url;
+        document.getElementById("videoModalTitle").textContent = fileObj.name;
+        document.getElementById("videoModal").classList.remove("hidden");
+        player.play().catch(() => {});
+      } catch (err) {
+        showToast(`Preview failed: ${err.message}`);
+      }
     }
 
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      ["overview", "scripts", "activity", "settings"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+    async function deleteQueueVideo(fileObj) {
+      if (fileObj.demo) {
+        state.queueFiles = state.queueFiles.filter(f => f.name !== fileObj.name);
+        renderAll();
+        return;
+      }
+      try {
+        showToast(`Removing ${fileObj.name}...`);
+        await ghFetch(`/contents/${fileObj.path}`, {
+          method: "DELETE",
+          body: JSON.stringify({ message: `Remove ${fileObj.name} from ai_queue`, sha: fileObj.sha })
+        });
+        await syncAllLive(true);
+        showToast(`Removed ${fileObj.name} from AI Queue.`);
+      } catch (err) {
+        showToast(`Delete failed: ${err.message}`);
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ["home", "scripts", "queue", "connect"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll(".nav-btn").forEach(btn => {
-        const active = btn.dataset.tab === tabName;
-        btn.classList.toggle("text-pink-400", active);
-        btn.classList.toggle("text-slate-400", !active);
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("text-[#3B2318]", active);
+        btn.classList.toggle("dark:text-[#E7C29B]", active);
+        btn.classList.toggle("font-bold", active);
+        btn.classList.toggle("text-muted", !active);
       });
+      if (window.lucide) lucide.createIcons();
     }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    function statusBadge(status) {
-      const map = {
-        pending_approval: ["Needs Approval", "bg-amber-500/15 text-amber-300 border-amber-500/30"],
-        approved: ["Approved (Queued)", "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"],
-        video_ready: ["Video Built & Queued", "bg-sky-500/15 text-sky-300 border-sky-500/30"],
-        rejected: ["Rejected", "bg-rose-500/15 text-rose-300 border-rose-500/30"]
-      };
-      const [label, cls] = map[status] || ["Unknown", "bg-slate-700 text-slate-300 border-slate-600"];
-      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${cls}">${label}</span>`;
-    }
-
-    function renderOverview() {
+    function renderAll() {
       const p = state.data.profile || {};
-      const st = state.data.strategy || {};
       const scripts = state.data.scripts || [];
-      const pendingCount = scripts.filter(s => s.status === "pending_approval").length;
+      const qCount = state.queueFiles.length;
 
-      document.getElementById("headerSubtitle").textContent = `@${p.username || "rawverse.official"}`;
-      document.getElementById("lastUpdatedText").textContent = `Updated: ${state.data.updated_at || "Just now"}`;
-      document.getElementById("statFollowers").textContent = p.followers ?? 0;
-      document.getElementById("statMedia").textContent = p.media_count ?? 0;
-      document.getElementById("statPending").textContent = pendingCount;
+      document.getElementById("headerHandle").textContent = "@" + (p.username || "rawverse.official");
+      document.getElementById("lastUpdatedText").textContent = state.connected
+        ? `Synced • Data from ${state.data.updated_at || "GitHub"}`
+        : "Demo Mode • Add GitHub token in Connect";
 
-      const dot = document.getElementById("navPendingDot");
-      dot.textContent = pendingCount;
-      dot.classList.toggle("hidden", pendingCount === 0);
-
-      const badge = document.getElementById("connBadge");
+      const pill = document.getElementById("connPill");
       if (state.connected) {
-        badge.textContent = "Live Connected";
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+        pill.textContent = "Live";
+        pill.className = "px-2.5 py-1.5 rounded-2xl text-[10px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30";
       } else {
-        badge.textContent = "Demo Mode";
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        pill.textContent = "Demo";
+        pill.className = "px-2.5 py-1.5 rounded-2xl text-[10px] font-bold uppercase tracking-wide bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30";
       }
 
-      document.getElementById("strategySummary").textContent = st.summary || "Run AI Audit to generate your tailored Instagram growth strategy.";
-      document.getElementById("bestTimesContainer").innerHTML = (st.best_posting_times_ist || []).map(t =>
-        `<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-amber-300">${escapeHtml(t)}</span>`
-      ).join("") || `<span class="text-xs text-slate-500">Not set yet</span>`;
+      document.getElementById("statFollowers").textContent = p.followers ?? "—";
+      document.getElementById("statPosts").textContent = p.media_count ?? "—";
+      document.getElementById("statQueue").textContent = qCount;
+      document.getElementById("quickQueueBadge").textContent = `${qCount} ready`;
 
-      document.getElementById("pillarsContainer").innerHTML = (st.pillars || []).map(item =>
-        `<li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">•</span><span>${escapeHtml(item)}</span></li>`
+      const cntPending = scripts.filter(s => s.status === "pending_approval").length;
+      const cntApproved = scripts.filter(s => s.status === "approved").length;
+      const cntReady = scripts.filter(s => s.status === "video_ready").length;
+      const cntPosted = scripts.filter(s => s.status === "posted").length;
+
+      document.getElementById("cntPending").textContent = cntPending;
+      document.getElementById("cntApproved").textContent = cntApproved;
+      document.getElementById("cntReady").textContent = cntReady;
+      document.getElementById("cntPosted").textContent = cntPosted;
+
+      const navSc = document.getElementById("navBadgeScripts");
+      navSc.textContent = cntPending;
+      navSc.classList.toggle("hidden", cntPending === 0);
+
+      const navQ = document.getElementById("navBadgeQueue");
+      navQ.textContent = qCount;
+      navQ.classList.toggle("hidden", qCount === 0);
+
+      // Strategy
+      const st = state.data.strategy || {};
+      document.getElementById("strategySummary").textContent = st.summary || "Tap AI Audit & Scripts to analyze your profile and generate 60–90s stories.";
+      document.getElementById("bestTimesContainer").innerHTML = (st.best_posting_times_ist || []).map(t =>
+        `<span class="px-2.5 py-1 rounded-xl surface-soft text-[11px] font-bold">${escapeHtml(t)}</span>`
       ).join("");
+      document.getElementById("pillarsContainer").innerHTML = (st.pillars || []).map(rule =>
+        `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#B5693B] mt-1.5 shrink-0"></span><span>${escapeHtml(rule)}</span></li>`
+      ).join("");
+
+      renderScripts();
+      renderQueue();
+      renderRuns();
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderScripts() {
+      const scripts = (state.data.scripts || []).filter(s => s.status === state.filter);
+      const banner = document.getElementById("stageActionBanner");
       const list = document.getElementById("scriptsList");
-      const scripts = (state.data.scripts || []).filter(s => state.filter === "all" || s.status === state.filter);
+
+      if (state.filter === "approved" && scripts.length > 0) {
+        banner.classList.remove("hidden");
+        banner.innerHTML = `
+          <div>
+            <p class="text-xs font-extrabold">${scripts.length} script(s) ready to animate</p>
+            <p class="text-[11px] text-muted">Tap Build Videos to render them into AI Queue</p>
+          </div>
+          <button data-stage-action="build" class="px-3.5 py-2 rounded-2xl btn-caramel text-xs font-extrabold shrink-0">Build Videos</button>
+        `;
+      } else if (state.filter === "video_ready" && (scripts.length > 0 || state.queueFiles.length > 0)) {
+        banner.classList.remove("hidden");
+        banner.innerHTML = `
+          <div>
+            <p class="text-xs font-extrabold">${Math.max(scripts.length, state.queueFiles.length)} 2D Reel(s) ready to post</p>
+            <p class="text-[11px] text-muted">Publish now or inspect in AI Queue tab</p>
+          </div>
+          <button data-stage-action="publish" class="px-3.5 py-2 rounded-2xl btn-espresso text-xs font-extrabold shrink-0">Publish Now</button>
+        `;
+      } else {
+        banner.classList.add("hidden");
+      }
 
       if (!scripts.length) {
-        list.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-sm text-slate-400">No scripts in this filter yet. Tap <strong>New Script</strong> or run <strong>AI Audit</strong>.</div>`;
+        const emptyMsgs = {
+          pending_approval: `No scripts waiting for approval. Tap <strong>AI Audit &amp; Scripts</strong> on Home to generate fresh 60–90s stories.`,
+          approved: `No scripts in <strong>Ready for Video</strong> yet. Approve a story in <em>Needs Approval</em> first.`,
+          video_ready: state.queueFiles.length
+            ? `You have <strong>${state.queueFiles.length} MP4(s)</strong> sitting in <strong>AI Queue</strong>! Open the AI Queue tab to preview or publish them.`
+            : `No finished videos yet. Approve a script and tap <strong>Build AI Videos</strong>.`,
+          posted: `No Reels posted from AI Queue yet. Once published, they appear here automatically.`,
+          rejected: `No cancelled scripts.`
+        };
+        list.innerHTML = `<div class="surface-card rounded-3xl p-6 text-center text-xs text-muted leading-relaxed">${emptyMsgs[state.filter] || "No items."}</div>`;
         return;
       }
 
-      list.innerHTML = scripts.map(s => `
-        <div class="glass-card rounded-2xl p-4 space-y-3" data-script-id="${escapeHtml(s.id)}">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <h3 class="text-sm font-bold text-white leading-snug">${escapeHtml(s.title)}</h3>
-              <p class="text-[11px] text-amber-300 font-semibold mt-0.5">Hook: "${escapeHtml(s.hook)}"</p>
+      const badgeMap = {
+        pending_approval: { lbl: "Needs Approval", cls: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
+        approved: { lbl: "Ready for Video", cls: "bg-sky-500/15 text-sky-700 dark:text-sky-300" },
+        video_ready: { lbl: "Video Ready", cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" },
+        posted: { lbl: "Posted on IG", cls: "bg-[#B5693B]/20 text-[#B5693B] dark:text-[#E7C29B]" },
+        rejected: { lbl: "Cancelled", cls: "bg-rose-500/15 text-rose-700 dark:text-rose-300" }
+      };
+
+      list.innerHTML = scripts.map(s => {
+        const b = badgeMap[s.status] || badgeMap.pending_approval;
+        const autoTag = s.auto_part2 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">AUTO PART 2</span>` : "";
+        return `
+          <article class="surface-card rounded-3xl p-4 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${b.cls}">${b.lbl}</span>
+                  ${autoTag}
+                </div>
+                <h3 class="text-sm font-extrabold mt-1.5">${escapeHtml(s.title)}</h3>
+              </div>
+              <button data-action="edit" data-id="${escapeHtml(s.id)}" class="p-2 rounded-xl surface-soft shrink-0" title="Edit">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
             </div>
-            ${statusBadge(s.status)}
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-            ${escapeHtml(s.voiceover_script)}
-          </p>
-          <div class="text-[11px] text-slate-400 space-y-1">
-            <p><span class="text-slate-500">Caption:</span> ${escapeHtml(s.caption)} <span class="text-sky-400">${escapeHtml(s.hashtags)}</span></p>
-            ${s.why_it_works ? `<p><span class="text-emerald-400 font-medium">Why it works:</span> ${escapeHtml(s.why_it_works)}</p>` : ""}
-          </div>
-          <div class="grid grid-cols-3 gap-2 pt-1">
-            <button data-action="approve" data-id="${escapeHtml(s.id)}" class="py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-semibold transition">
-              Approve
-            </button>
-            <button data-action="edit" data-id="${escapeHtml(s.id)}" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
-              Edit
-            </button>
-            <button data-action="reject" data-id="${escapeHtml(s.id)}" class="py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/30 text-rose-300 text-xs font-semibold transition">
-              Reject
-            </button>
-          </div>
-        </div>
-      `).join("");
+            ${s.hook ? `<p class="text-xs font-semibold text-[#B5693B] dark:text-[#E7C29B]">"${escapeHtml(s.hook)}"</p>` : ""}
+            <p class="text-xs text-muted line-clamp-3 leading-relaxed">${escapeHtml(s.voiceover_script || "")}</p>
+            ${s.video_filename ? `<p class="text-[11px] font-mono surface-soft px-2.5 py-1.5 rounded-xl truncate">🎬 ${escapeHtml(s.video_filename)}</p>` : ""}
+            <div class="flex items-center gap-2 pt-1">
+              ${s.status === "pending_approval" ? `
+                <button data-action="approve" data-id="${escapeHtml(s.id)}" class="flex-1 py-2.5 rounded-2xl btn-espresso text-xs font-extrabold">Approve → Ready for Video</button>
+                <button data-action="reject" data-id="${escapeHtml(s.id)}" class="px-3.5 py-2.5 rounded-2xl surface-soft text-xs font-bold text-rose-600 dark:text-rose-400">Cancel</button>
+              ` : ""}
+              ${s.status === "approved" ? `
+                <button data-action="build_now" data-id="${escapeHtml(s.id)}" class="flex-1 py-2.5 rounded-2xl btn-caramel text-xs font-extrabold">Build Video Now</button>
+                <button data-action="reject" data-id="${escapeHtml(s.id)}" class="px-3.5 py-2.5 rounded-2xl surface-soft text-xs font-bold text-rose-600 dark:text-rose-400">Cancel</button>
+              ` : ""}
+              ${s.status === "video_ready" ? `
+                <button data-action="publish_now" data-id="${escapeHtml(s.id)}" class="flex-1 py-2.5 rounded-2xl btn-espresso text-xs font-extrabold">Publish to Instagram</button>
+              ` : ""}
+              ${s.status === "rejected" ? `
+                <button data-action="approve" data-id="${escapeHtml(s.id)}" class="flex-1 py-2 rounded-2xl surface-soft text-xs font-bold">Restore to Ready for Video</button>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function renderRuns() {
-      const container = document.getElementById("runsList");
-      if (!state.runs.length) {
-        container.innerHTML = `<p class="text-xs text-slate-500">No workflow runs loaded yet.</p>`;
+    function renderQueue() {
+      const container = document.getElementById("queueList");
+      if (!state.queueFiles.length) {
+        container.innerHTML = `<div class="surface-soft rounded-2xl p-5 text-center text-xs text-muted">No MP4 videos in <strong>ai_queue/</strong> right now. Approve a script and tap <strong>Build AI Videos</strong>!</div>`;
         return;
       }
-      container.innerHTML = state.runs.map(r => {
-        const color = r.conclusion === "success" ? "bg-emerald-400" : r.conclusion === "failure" ? "bg-rose-400" : "bg-amber-400";
-        const label = r.conclusion || r.status;
+      container.innerHTML = state.queueFiles.map((f, idx) => {
+        const mb = ((f.size || 0) / (1024 * 1024)).toFixed(2);
         return `
-          <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0 ${color}"></span>
-              <div class="min-w-0">
-                <p class="text-xs font-semibold text-white truncate">${escapeHtml(r.name)}</p>
-                <p class="text-[11px] text-slate-400">${escapeHtml(r.created_at)}</p>
-              </div>
+          <div class="surface-soft rounded-2xl p-3 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold truncate">${escapeHtml(f.name)}</p>
+              <p class="text-[11px] text-muted">${mb} MB • Queued for Instagram</p>
             </div>
-            <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-300 shrink-0">${escapeHtml(label)}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-q-preview="${idx}" class="px-3 py-1.5 rounded-xl btn-caramel text-[11px] font-bold">Watch</button>
+              <button data-q-delete="${idx}" class="p-1.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400" title="Remove from queue">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
           </div>
         `;
       }).join("");
     }
 
-    function renderReels() {
-      const container = document.getElementById("reelsList");
-      const reels = state.data.recent_reels || [];
-      if (!reels.length) {
-        container.innerHTML = `<p class="text-xs text-slate-500">Run AI Audit to pull your latest Reels insights from Instagram.</p>`;
+    function renderRuns() {
+      const el = document.getElementById("runsList");
+      if (!state.runs.length) {
+        el.innerHTML = `<p class="text-muted">Connect GitHub to view live workflow runs.</p>`;
         return;
       }
-      container.innerHTML = reels.map(r => `
-        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 space-y-2">
-          <p class="text-xs font-medium text-slate-200 line-clamp-2">${escapeHtml(r.caption || "Untitled Reel")}</p>
-          <div class="grid grid-cols-4 gap-1.5 text-center">
-            <div class="rounded-lg bg-slate-800/80 py-1.5">
-              <p class="text-[10px] text-slate-400">Views</p>
-              <p class="text-xs font-bold text-white">${r.views ?? 0}</p>
+      el.innerHTML = state.runs.slice(0, 6).map(r => {
+        const ok = r.conclusion === "success";
+        const running = r.status !== "completed";
+        const dot = running ? "bg-amber-400 animate-pulse" : (ok ? "bg-emerald-500" : "bg-rose-500");
+        const statusTxt = running ? r.status : (r.conclusion || r.status);
+        return `
+          <div class="surface-soft rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full ${dot} shrink-0"></span>
+              <span class="font-bold truncate">${escapeHtml(r.name)}</span>
             </div>
-            <div class="rounded-lg bg-slate-800/80 py-1.5">
-              <p class="text-[10px] text-slate-400">Reach</p>
-              <p class="text-xs font-bold text-white">${r.reach ?? 0}</p>
-            </div>
-            <div class="rounded-lg bg-slate-800/80 py-1.5">
-              <p class="text-[10px] text-slate-400">Likes</p>
-              <p class="text-xs font-bold text-pink-400">${r.likes ?? 0}</p>
-            </div>
-            <div class="rounded-lg bg-slate-800/80 py-1.5">
-              <p class="text-[10px] text-slate-400">Shares</p>
-              <p class="text-xs font-bold text-emerald-400">${r.shares ?? 0}</p>
-            </div>
+            <span class="text-[11px] text-muted shrink-0 capitalize">${escapeHtml(statusTxt)}</span>
           </div>
-        </div>
-      `).join("");
-    }
-
-    function renderAll() {
-      renderOverview();
-      renderScripts();
-      renderRuns();
-      renderReels();
-      if (window.lucide) lucide.createIcons();
+        `;
+      }).join("");
     }
 
     function openScriptModal(script = null) {
-      document.getElementById("modalTitle").textContent = script ? "Edit Reel Script" : "Add Custom AI Reel Script";
+      document.getElementById("modalTitle").textContent = script ? "Edit Story Script" : "Create New Story Script";
       document.getElementById("editId").value = script ? script.id : "";
-      document.getElementById("editTitle").value = script ? script.title : "";
-      document.getElementById("editHook").value = script ? script.hook : "";
-      document.getElementById("editLang").value = script ? (script.language || "en-IN") : "en-IN";
-      document.getElementById("editVoiceover").value = script ? script.voiceover_script : "";
-      document.getElementById("editKeywords").value = script ? (script.search_keywords || "") : "neon gaming setup";
+      document.getElementById("editTitle").value = script ? (script.title || "") : "";
+      document.getElementById("editHook").value = script ? (script.hook || "") : "";
+      document.getElementById("editVoiceover").value = script ? (script.voiceover_script || "") : "";
       document.getElementById("editCaption").value = script ? (script.caption || "") : "";
-      document.getElementById("editHashtags").value = script ? (script.hashtags || "") : "#indiangaming #gamingclips #rawverse";
-      const modal = document.getElementById("scriptModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      document.getElementById("editHashtags").value = script ? (script.hashtags || "") : "#hindistories #mysteryreels #rawverse";
+      document.getElementById("scriptModal").classList.remove("hidden");
     }
 
-    function closeScriptModal() {
-      const modal = document.getElementById("scriptModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      loadConfig();
-      renderAll();
-      if (state.token) syncFromGitHub();
-
+    function wireEvents() {
+      document.getElementById("btnThemeToggle").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+      document.getElementById("btnSyncTop").addEventListener("click", () => syncAllLive(false));
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
-
       document.getElementById("btnGoScripts").addEventListener("click", () => switchTab("scripts"));
-      document.getElementById("btnSync").addEventListener("click", () => {
-        if (!state.token) {
-          showToast("Connect your GitHub PAT in the Connect tab first.", "info");
-          switchTab("settings");
-        } else {
-          syncFromGitHub();
+      document.getElementById("btnOpenQueueQuick").addEventListener("click", () => switchTab("queue"));
+
+      // 3 Workflow Triggers
+      document.getElementById("btnRunAudit").addEventListener("click", () => triggerWorkflow("ai_manager.yml", "AI Audit & Strategist"));
+      document.getElementById("btnRunMaker").addEventListener("click", () => triggerWorkflow("video_maker.yml", "Build AI Videos"));
+      document.getElementById("btnRunPublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Publish Instagram Reel"));
+      document.getElementById("btnQueuePublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Publish Instagram Reel"));
+      document.getElementById("btnQueueRefresh").addEventListener("click", () => syncAllLive(false));
+      document.getElementById("btnRefreshRuns").addEventListener("click", () => syncAllLive(false));
+
+      // Script filter pills
+      document.getElementById("scriptFilters").addEventListener("click", e => {
+        const btn = e.target.closest(".filter-pill");
+        if (!btn) return;
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll(".filter-pill").forEach(p => {
+          const active = p.dataset.filter === state.filter;
+          p.classList.toggle("pill-active", active);
+          p.classList.toggle("pill-inactive", !active);
+        });
+        renderScripts();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      // Stage action banner buttons
+      document.getElementById("stageActionBanner").addEventListener("click", e => {
+        const btn = e.target.closest("[data-stage-action]");
+        if (!btn) return;
+        if (btn.dataset.stageAction === "build") triggerWorkflow("video_maker.yml", "Build AI Videos");
+        if (btn.dataset.stageAction === "publish") triggerWorkflow("daily_reels.yml", "Publish Instagram Reel");
+      });
+
+      // Script card actions
+      document.getElementById("scriptsList").addEventListener("click", async e => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const script = (state.data.scripts || []).find(s => s.id === id);
+        if (!script) return;
+
+        if (action === "edit") {
+          openScriptModal(script);
+        } else if (action === "approve") {
+          script.status = "approved";
+          await saveManagerData(`Move ${script.title} to Ready for Video`);
+          showToast("Moved to Ready for Video!");
+        } else if (action === "reject") {
+          script.status = "rejected";
+          await saveManagerData(`Cancel script ${script.title}`);
+          showToast("Script cancelled.");
+        } else if (action === "build_now") {
+          triggerWorkflow("video_maker.yml", "Build AI Videos");
+        } else if (action === "publish_now") {
+          triggerWorkflow("daily_reels.yml", "Publish Instagram Reel");
         }
       });
 
-      document.getElementById("btnRunAudit").addEventListener("click", () => triggerWorkflow("ai_manager.yml", "AI Instagram Manager Strategist"));
-      document.getElementById("btnRunMaker").addEventListener("click", () => triggerWorkflow("video_maker.yml", "AI Faceless Video Maker"));
-      document.getElementById("btnRunPublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Auto Publish Instagram Reels"));
-      document.getElementById("btnScriptsStrategist").addEventListener("click", () => triggerWorkflow("ai_manager.yml", "AI Instagram Manager Strategist"));
-      document.getElementById("btnScriptsMaker").addEventListener("click", () => triggerWorkflow("video_maker.yml", "AI Faceless Video Maker"));
-      document.getElementById("btnScriptsPublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Auto Publish Instagram Reels"));
+      // AI Queue watch / delete
+      document.getElementById("queueList").addEventListener("click", e => {
+        const prev = e.target.closest("[data-q-preview]");
+        if (prev) {
+          previewQueueVideo(state.queueFiles[Number(prev.dataset.qPreview)]);
+          return;
+        }
+        const del = e.target.closest("[data-q-delete]");
+        if (del) {
+          deleteQueueVideo(state.queueFiles[Number(del.dataset.qDelete)]);
+        }
+      });
 
+      // Video preview close
+      document.getElementById("btnCloseVideo").addEventListener("click", () => {
+        const player = document.getElementById("videoPlayer");
+        player.pause();
+        document.getElementById("videoModal").classList.add("hidden");
+      });
+
+      // Script modal
+      document.getElementById("btnOpenNewScript").addEventListener("click", () => openScriptModal(null));
+      document.getElementById("btnCloseModal").addEventListener("click", () => document.getElementById("scriptModal").classList.add("hidden"));
+      document.getElementById("btnCancelModal").addEventListener("click", () => document.getElementById("scriptModal").classList.add("hidden"));
+      document.getElementById("btnSaveScript").addEventListener("click", async () => {
+        const id = document.getElementById("editId").value || `custom_${Date.now()}`;
+        const title = document.getElementById("editTitle").value.trim() || "Untitled Story";
+        const payload = {
+          id,
+          title,
+          language: "hi-IN",
+          hook: document.getElementById("editHook").value.trim(),
+          voiceover_script: document.getElementById("editVoiceover").value.trim(),
+          caption: document.getElementById("editCaption").value.trim(),
+          hashtags: document.getElementById("editHashtags").value.trim(),
+          status: "approved",
+          created_at: new Date().toLocaleDateString()
+        };
+        const idx = (state.data.scripts || []).findIndex(s => s.id === id);
+        if (idx >= 0) state.data.scripts[idx] = { ...state.data.scripts[idx], ...payload };
+        else state.data.scripts.unshift(payload);
+        document.getElementById("scriptModal").classList.add("hidden");
+        await saveManagerData(`Save & approve ${title}`);
+        showToast("Saved into Ready for Video!");
+      });
+
+      // Clear all old scripts modal
       document.getElementById("btnCancelAllScripts").addEventListener("click", () => {
         document.getElementById("cancelAllModal").classList.remove("hidden");
       });
@@ -775,134 +1033,43 @@
       });
       document.getElementById("btnCancelAllConfirm").addEventListener("click", async () => {
         document.getElementById("cancelAllModal").classList.add("hidden");
-        const list = state.data.scripts || [];
-        let changed = 0;
-        list.forEach(s => {
-          if (s.status === "approved" || s.status === "pending_approval") {
+        let count = 0;
+        (state.data.scripts || []).forEach(s => {
+          if (s.status === "pending_approval" || s.status === "approved") {
             s.status = "rejected";
-            changed++;
+            count++;
           }
         });
-        if (!changed) {
-          showToast("No pending or approved scripts to cancel.");
+        if (!count) {
+          showToast("No pending or approved scripts to clear.");
           return;
         }
-        renderAll();
-        await saveManagerData(`Cancel ${changed} old scripts for fresh 60-90s batch`);
-        showToast(`Cancelled ${changed} old scripts! Now tap Strategist for fresh 60-90s stories.`);
-      });
-      document.getElementById("btnRefreshRuns").addEventListener("click", () => {
-        if (state.token) fetchWorkflowRuns();
-        showToast("Activity refreshed", "info");
+        await saveManagerData(`Clear ${count} old scripts`);
+        showToast(`Cleared ${count} old scripts! Tap AI Audit & Scripts for fresh 60–90s stories.`);
       });
 
-      document.getElementById("scriptFilters").addEventListener("click", e => {
-        const pill = e.target.closest(".filter-pill");
-        if (!pill) return;
-        state.filter = pill.dataset.filter;
-        document.querySelectorAll(".filter-pill").forEach(p => {
-          const active = p === pill;
-          p.className = `filter-pill px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 ${active ? "bg-white text-slate-900" : "bg-slate-800 text-slate-300"}`;
-        });
-        renderScripts();
-      });
-
-      document.getElementById("scriptsList").addEventListener("click", async e => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const action = btn.dataset.action;
-        const id = btn.dataset.id;
-        const script = (state.data.scripts || []).find(s => s.id === id);
-        if (!script) return;
-
-        if (action === "approve") {
-          script.status = "approved";
-          renderAll();
-          await saveToGitHub(`Approve script ${id}`);
-        } else if (action === "reject") {
-          script.status = "rejected";
-          renderAll();
-          await saveToGitHub(`Reject script ${id}`);
-        } else if (action === "edit") {
-          openScriptModal(script);
-        }
-      });
-
-      document.getElementById("btnOpenNewScript").addEventListener("click", () => openScriptModal(null));
-      document.getElementById("btnCloseModal").addEventListener("click", closeScriptModal);
-      document.getElementById("btnCancelModal").addEventListener("click", closeScriptModal);
-
-      document.getElementById("btnSaveScript").addEventListener("click", async () => {
-        const id = document.getElementById("editId").value;
-        const title = document.getElementById("editTitle").value.trim();
-        const voiceover = document.getElementById("editVoiceover").value.trim();
-        if (!title || !voiceover) {
-          showToast("Please enter a title and voiceover script.", "error");
-          return;
-        }
-        const payload = {
-          id: id || `custom_${Date.now()}`,
-          title,
-          hook: document.getElementById("editHook").value.trim() || title.slice(0, 30).toUpperCase(),
-          language: document.getElementById("editLang").value,
-          voiceover_script: voiceover,
-          search_keywords: document.getElementById("editKeywords").value.trim() || "neon gaming",
-          caption: document.getElementById("editCaption").value.trim() || title,
-          hashtags: document.getElementById("editHashtags").value.trim(),
-          why_it_works: "Custom approved script.",
-          status: "approved"
-        };
-        if (id) {
-          const idx = state.data.scripts.findIndex(s => s.id === id);
-          if (idx >= 0) state.data.scripts[idx] = { ...state.data.scripts[idx], ...payload };
-        } else {
-          state.data.scripts.unshift(payload);
-        }
-        closeScriptModal();
-        renderAll();
-        await saveToGitHub(`Save and approve script ${payload.id}`);
-      });
-
+      // Connect tab
       document.getElementById("btnSaveConnect").addEventListener("click", async () => {
-        state.owner = document.getElementById("cfgOwner").value.trim() || "Keyurmor45";
-        state.repo = document.getElementById("cfgRepo").value.trim() || "ig-reels-bot";
-        state.token = document.getElementById("cfgToken").value.trim();
-        if (!state.token) {
-          showToast("Paste your GitHub Personal Access Token first.", "error");
-          return;
-        }
-        saveConfig();
-        await syncFromGitHub();
-        if (state.connected) switchTab("overview");
+        saveConfigLocal();
+        await syncAllLive(false);
+        if (state.connected) switchTab("home");
       });
-
-      document.getElementById("btnDisconnect").addEventListener("click", () => {
-        state.token = "";
+      document.getElementById("btnDemoMode").addEventListener("click", () => {
         state.connected = false;
-        state.fileSha = null;
         state.data = JSON.parse(JSON.stringify(DEMO_DATA));
-        state.runs = JSON.parse(JSON.stringify(DEMO_RUNS));
-        document.getElementById("cfgToken").value = "";
-        saveConfig();
+        state.queueFiles = JSON.parse(JSON.stringify(DEMO_QUEUE));
         renderAll();
-        showToast("Switched back to Demo Mode.", "info");
+        switchTab("home");
+        showToast("Switched to Demo Mode.");
       });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedConfig();
+      wireEvents();
+      renderAll();
+      if (state.config.token) syncAllLive(true);
     });
   </script>
-  <!-- Confirm Cancel All Modal -->
-  <div id="cancelAllModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-2xl max-w-sm w-full p-5 space-y-4 border border-rose-500/30">
-      <div class="flex items-center gap-2.5 text-rose-400">
-        <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
-        <h3 class="text-base font-bold text-white">Cancel All Old Scripts?</h3>
-      </div>
-      <p class="text-xs text-slate-300 leading-relaxed">This will cancel all currently pending and approved scripts so your next <strong>AI Manager Strategist</strong> run creates fresh <strong>60–90s</strong> stories cleanly.</p>
-      <div class="flex items-center justify-end gap-2">
-        <button id="btnCancelAllDismiss" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">Keep</button>
-        <button id="btnCancelAllConfirm" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition">Yes, Cancel All</button>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
