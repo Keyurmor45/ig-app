@@ -94,7 +94,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <button id="btnRunAudit" class="w-full py-3 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-600/20">
             <i data-lucide="brain-circuit" class="w-4 h-4"></i>
-            <span>Run AI Audit</span>
+            <span>AI Manager Strategist</span>
           </button>
           <button id="btnRunMaker" class="w-full py-3 px-3.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 active:scale-[0.98] text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow-lg shadow-fuchsia-600/20">
             <i data-lucide="clapperboard" class="w-4 h-4"></i>
@@ -102,7 +102,7 @@
           </button>
           <button id="btnRunPublish" class="w-full py-3 px-3.5 rounded-xl ig-gradient hover:opacity-95 active:scale-[0.98] text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow-lg shadow-pink-600/20">
             <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Publish Reel Now</span>
+            <span>Publish Instagram Reel</span>
           </button>
         </div>
       </div>
@@ -132,10 +132,31 @@
 
     <!-- TAB 2: APPROVE SCRIPTS -->
     <section id="tab-scripts" class="hidden space-y-4">
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
         <h2 class="text-base font-bold text-white">AI Proposed Scripts</h2>
-        <button id="btnOpenNewScript" class="px-3 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-semibold text-white flex items-center gap-1.5 transition">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i> New Script
+        <div class="flex items-center gap-2">
+          <button id="btnCancelAllScripts" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-xs font-semibold text-rose-300 flex items-center gap-1.5 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Cancel All Old
+          </button>
+          <button id="btnOpenNewScript" class="px-3 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> New Script
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick 1-Tap Workflows right inside Scripts tab -->
+      <div class="grid grid-cols-3 gap-2">
+        <button id="btnScriptsStrategist" class="py-2 px-2.5 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i>
+          <span>Strategist</span>
+        </button>
+        <button id="btnScriptsMaker" class="py-2 px-2.5 rounded-xl bg-fuchsia-600/90 hover:bg-fuchsia-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+          <span>Build Videos</span>
+        </button>
+        <button id="btnScriptsPublish" class="py-2 px-2.5 rounded-xl ig-gradient hover:opacity-95 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Publish Reel</span>
         </button>
       </div>
 
@@ -739,9 +760,37 @@
         }
       });
 
-      document.getElementById("btnRunAudit").addEventListener("click", () => triggerWorkflow("ai_manager.yml", "AI Account Audit & Strategy"));
+      document.getElementById("btnRunAudit").addEventListener("click", () => triggerWorkflow("ai_manager.yml", "AI Instagram Manager Strategist"));
       document.getElementById("btnRunMaker").addEventListener("click", () => triggerWorkflow("video_maker.yml", "AI Faceless Video Maker"));
-      document.getElementById("btnRunPublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Publish Next Reel"));
+      document.getElementById("btnRunPublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Auto Publish Instagram Reels"));
+      document.getElementById("btnScriptsStrategist").addEventListener("click", () => triggerWorkflow("ai_manager.yml", "AI Instagram Manager Strategist"));
+      document.getElementById("btnScriptsMaker").addEventListener("click", () => triggerWorkflow("video_maker.yml", "AI Faceless Video Maker"));
+      document.getElementById("btnScriptsPublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Auto Publish Instagram Reels"));
+
+      document.getElementById("btnCancelAllScripts").addEventListener("click", () => {
+        document.getElementById("cancelAllModal").classList.remove("hidden");
+      });
+      document.getElementById("btnCancelAllDismiss").addEventListener("click", () => {
+        document.getElementById("cancelAllModal").classList.add("hidden");
+      });
+      document.getElementById("btnCancelAllConfirm").addEventListener("click", async () => {
+        document.getElementById("cancelAllModal").classList.add("hidden");
+        const list = state.data.scripts || [];
+        let changed = 0;
+        list.forEach(s => {
+          if (s.status === "approved" || s.status === "pending_approval") {
+            s.status = "rejected";
+            changed++;
+          }
+        });
+        if (!changed) {
+          showToast("No pending or approved scripts to cancel.");
+          return;
+        }
+        renderAll();
+        await saveManagerData(`Cancel ${changed} old scripts for fresh 60-90s batch`);
+        showToast(`Cancelled ${changed} old scripts! Now tap Strategist for fresh 60-90s stories.`);
+      });
       document.getElementById("btnRefreshRuns").addEventListener("click", () => {
         if (state.token) fetchWorkflowRuns();
         showToast("Activity refreshed", "info");
@@ -840,5 +889,20 @@
       });
     });
   </script>
+  <!-- Confirm Cancel All Modal -->
+  <div id="cancelAllModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-sm w-full p-5 space-y-4 border border-rose-500/30">
+      <div class="flex items-center gap-2.5 text-rose-400">
+        <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+        <h3 class="text-base font-bold text-white">Cancel All Old Scripts?</h3>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">This will cancel all currently pending and approved scripts so your next <strong>AI Manager Strategist</strong> run creates fresh <strong>60–90s</strong> stories cleanly.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btnCancelAllDismiss" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">Keep</button>
+        <button id="btnCancelAllConfirm" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition">Yes, Cancel All</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
