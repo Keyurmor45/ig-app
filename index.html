@@ -1,77 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RawVerse Studio • AI Instagram Manager</title>
+  <title>RawVerse Studio Pro • Autonomous AI Cinema OS</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF6F0;
-      --bg-soft: #F2E9DD;
-      --card: #FFFDF9;
-      --card-border: #E6D8C5;
-      --text: #2C1B14;
-      --text-muted: #7C6354;
-      --espresso: #3B2318;
-      --espresso-hover: #2A170F;
-      --caramel: #B5693B;
-      --caramel-soft: #F6E6D6;
-      --pill-bg: #EFE5D8;
-      --dock-bg: rgba(255, 253, 249, 0.92);
-      --input-bg: #FAF6F0;
+      --bg: #F4F5F8;
+      --bg-soft: #E9ECF2;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #FFFFFF;
+      --card-border: rgba(15, 23, 42, 0.10);
+      --card-border-strong: rgba(15, 23, 42, 0.22);
+      --text: #0B0D12;
+      --text-muted: #5B6475;
+      --espresso: #0E1016;
+      --espresso-hover: #1D212D;
+      --caramel: #FF5C1A;
+      --caramel-bright: #FF7A3D;
+      --caramel-soft: rgba(255, 92, 26, 0.10);
+      --pill-bg: #E6E9F0;
+      --dock-bg: rgba(244, 245, 248, 0.82);
+      --input-bg: #F0F2F6;
+      --accent-glow: rgba(255, 92, 26, 0.22);
     }
     html.dark {
-      --bg: #160F0C;
-      --bg-soft: #211612;
-      --card: #241914;
-      --card-border: #3B2921;
-      --text: #FAF4EC;
-      --text-muted: #B69E8E;
-      --espresso: #E7C29B;
-      --espresso-hover: #F3D4B3;
-      --caramel: #D68A59;
-      --caramel-soft: #35231A;
-      --pill-bg: #2E2019;
-      --dock-bg: rgba(30, 20, 16, 0.94);
-      --input-bg: #1B120E;
+      --bg: #06070A;
+      --bg-soft: #11131A;
+      --card: rgba(15, 17, 23, 0.82);
+      --card-solid: #11131A;
+      --card-border: rgba(255, 255, 255, 0.085);
+      --card-border-strong: rgba(255, 255, 255, 0.18);
+      --text: #F5F7FA;
+      --text-muted: #8E96A8;
+      --espresso: #F5F7FA;
+      --espresso-hover: #FFFFFF;
+      --caramel: #FF5C1A;
+      --caramel-bright: #FF8243;
+      --caramel-soft: rgba(255, 92, 26, 0.14);
+      --pill-bg: #171A23;
+      --dock-bg: rgba(8, 9, 13, 0.78);
+      --input-bg: #0B0D12;
+      --accent-glow: rgba(255, 92, 26, 0.30);
     }
+    * { -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 68% 42% at 14% -8%, rgba(255, 92, 26, 0.14), transparent 62%),
+        radial-gradient(ellipse 55% 38% at 88% 0%, rgba(56, 189, 248, 0.10), transparent 58%),
+        linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
     }
+    html.dark body {
+      background-image:
+        radial-gradient(ellipse 68% 44% at 16% -10%, rgba(255, 92, 26, 0.19), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 88% -2%, rgba(56, 189, 248, 0.11), transparent 58%),
+        radial-gradient(ellipse 50% 40% at 50% 110%, rgba(255, 92, 26, 0.08), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    /* Subtle cinema sensor film grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .font-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Liquid-Glass Titanium Panels with Mouse-Tracking Specular Spotlight */
     .surface-card {
+      position: relative;
       background-color: var(--card);
       border: 1px solid var(--card-border);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 24px 54px -26px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
     }
+    html.dark .surface-card {
+      box-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .pro-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 48, 0.11), transparent 65%);
+    }
+    .pro-spotlight:hover::after { opacity: 1; }
+
     .surface-soft {
       background-color: var(--bg-soft);
       border: 1px solid var(--card-border);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .surface-soft:hover {
+      border-color: var(--card-border-strong);
+      background-color: rgba(255, 255, 255, 0.045);
+    }
+    html:not(.dark) .surface-soft:hover {
+      background-color: #E2E6EF;
+    }
+
+    /* FLAGSHIP OBSIDIAN COMMAND CONSOLE */
+    .hero-espresso {
+      background:
+        radial-gradient(circle at 86% 12%, rgba(255, 92, 26, 0.28), transparent 44%),
+        radial-gradient(circle at 12% 96%, rgba(56, 189, 248, 0.14), transparent 45%),
+        linear-gradient(155deg, #0E1016 0%, #141722 52%, #0B0C11 100%);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 34px 72px -24px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-espresso::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 118, 56, 0.9), rgba(56, 189, 248, 0.6), transparent);
+      pointer-events: none;
+    }
+    .hero-stat-tile {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(6, 7, 10, 0.45) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -2px 10px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    /* PRECISION PRO BUTTONS */
     .btn-espresso {
-      background-color: var(--espresso);
-      color: #FFFDF9;
+      background: linear-gradient(180deg, #1E222E 0%, #11131B 100%);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
     html.dark .btn-espresso {
-      color: #1B110D;
+      background: linear-gradient(180deg, #F8FAFC 0%, #DCE2EC 100%);
+      color: #07080C;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 28px -10px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
-    .btn-espresso:hover {
-      background-color: var(--espresso-hover);
-    }
+    .btn-espresso:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-espresso:active { transform: translateY(1px); }
+
     .btn-caramel {
-      background-color: var(--caramel);
-      color: #FFFDF9;
+      background: linear-gradient(180deg, #FF6D2E 0%, #E0480D 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 190, 155, 0.35);
+      box-shadow: 0 14px 30px -10px rgba(255, 92, 26, 0.65), inset 0 1px 0 rgba(255, 224, 204, 0.45);
     }
-    .btn-caramel:hover {
-      filter: brightness(1.06);
+    .btn-caramel:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-caramel:active { transform: translateY(1px); }
+
+    .hardware-deck-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
+    .hardware-deck-btn:hover { transform: translateY(-2px); }
+    .hardware-deck-btn:active { transform: translateY(1px) scale(0.99); }
+
     .input-field {
       background-color: var(--input-bg);
       border: 1px solid var(--card-border);
@@ -79,188 +195,518 @@
     }
     .input-field:focus {
       outline: none;
-      border-color: var(--caramel);
+      border-color: #FF5C1A;
+      box-shadow: 0 0 0 3px rgba(255, 92, 26, 0.18);
     }
     .dock-bar {
       background-color: var(--dock-bg);
-      border-top: 1px solid var(--card-border);
-      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-border);
+      backdrop-filter: blur(24px);
     }
+    .floating-dock {
+      background: linear-gradient(180deg, rgba(18, 20, 28, 0.92) 0%, rgba(9, 10, 14, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(24px);
+    }
+    .floating-dock .nav-btn {
+      color: rgba(241, 245, 249, 0.52);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .floating-dock .nav-btn:hover { color: rgba(248, 250, 252, 0.92); }
+    .floating-dock .nav-btn.nav-active {
+      background: linear-gradient(180deg, rgba(255, 92, 26, 0.24) 0%, rgba(255, 92, 26, 0.10) 100%);
+      border: 1px solid rgba(255, 118, 56, 0.42);
+      color: #FFFFFF !important;
+      box-shadow: 0 0 20px -6px rgba(255, 92, 26, 0.55), inset 0 1px 0 rgba(255, 210, 185, 0.25);
+    }
+
+    /* PRO BROADCAST MONITOR CHASSIS */
+    .monitor-chassis {
+      background: linear-gradient(165deg, #12151E 0%, #090A0F 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        0 34px 74px -20px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #F8FAFC;
+    }
+    .vf-screen {
+      position: relative;
+      aspect-ratio: 9 / 14.5;
+      max-height: 445px;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+      transition: background 0.45s ease;
+    }
+    /* 6 Dynamic Visual Style Canvases */
+    .vf-theme-auto, .vf-theme-hyperframes_gsap {
+      background:
+        radial-gradient(circle at 78% 18%, rgba(255, 92, 26, 0.36), transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(56, 189, 248, 0.20), transparent 50%),
+        linear-gradient(165deg, #0D0F16 0%, #171A26 55%, #090A0E 100%);
+      color: #F8FAFC;
+    }
+    .vf-theme-vox_editorial {
+      background-color: #F6EFE2;
+      background-image:
+        linear-gradient(rgba(36, 21, 15, 0.085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 21, 15, 0.085) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1C130E;
+    }
+    .vf-theme-rawverse_toon {
+      background:
+        radial-gradient(circle at 50% 24%, rgba(255, 211, 148, 0.48), transparent 52%),
+        linear-gradient(180deg, #3D2418 0%, #B85A26 50%, #24130C 100%);
+      color: #FFFDF8;
+    }
+    .vf-theme-kurzgesagt_glow {
+      background:
+        radial-gradient(circle at 52% 28%, rgba(255, 118, 56, 0.38), transparent 44%),
+        radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.34), transparent 38%),
+        linear-gradient(180deg, #0B1026 0%, #1A1636 55%, #0D0917 100%);
+      color: #F8FAFC;
+    }
+    .vf-theme-noir_mystery {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at 50% 30%, rgba(255, 72, 32, 0.22), transparent 52%),
+        linear-gradient(180deg, #080809 0%, #141214 60%, #050506 100%);
+      color: #F1F5F9;
+    }
+    .vf-theme-claude_onetake {
+      background:
+        radial-gradient(ellipse 68% 44% at 50% 30%, rgba(255, 165, 102, 0.26), transparent 68%),
+        linear-gradient(180deg, #110C0A 0%, #1C130F 100%);
+      color: #FFF9F2;
+    }
+
+    @keyframes rohanBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.10); }
+    }
+    .rohan-eye { transform-origin: center; transform-box: fill-box; animation: rohanBlink 3.4s infinite; }
+
+    @keyframes rohanTalk {
+      0%, 100% { transform: scaleY(0.42); }
+      25% { transform: scaleY(1.28); }
+      50% { transform: scaleY(0.75); }
+      75% { transform: scaleY(1.42); }
+    }
+    .rohan-mouth-live { transform-origin: center; transform-box: fill-box; animation: rohanTalk 0.40s ease-in-out infinite; }
+    .vf-paused .rohan-mouth-live { animation-play-state: paused !important; }
+
+    @keyframes tabIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    section:not(.hidden) { animation: tabIn 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+
     .text-muted { color: var(--text-muted); }
     .pill-inactive {
       background-color: var(--pill-bg);
       color: var(--text-muted);
+      border: 1px solid var(--card-border);
     }
     .pill-active {
-      background-color: var(--espresso);
-      color: #FFFDF9;
-    }
-    html.dark .pill-active {
-      color: #1B110D;
+      background: linear-gradient(180deg, #FF6D2E 0%, #E0480D 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 190, 155, 0.35);
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen pb-28">
-  <!-- TOP HEADER -->
-  <header class="sticky top-0 z-30 dock-bar border-t-0 border-b">
-    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl btn-espresso flex items-center justify-center shrink-0 shadow-sm">
-          <i data-lucide="sparkles" class="w-5 h-5"></i>
+  <!-- PRO BROADCAST HEADER -->
+  <header class="sticky top-0 z-30 dock-bar">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Luminous Cinema Prism Emblem -->
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FF6D2E] via-[#E0480D] to-[#11131A] p-[1px] shrink-0 shadow-[0_0_24px_-4px_rgba(255,92,26,0.65)]">
+          <div class="w-full h-full rounded-[15px] bg-[#0B0D12] flex items-center justify-center">
+            <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" aria-hidden="true">
+              <path d="M9 22V10h6.6c2.6 0 4.4 1.4 4.4 3.8 0 1.8-1.1 3.1-2.8 3.6L21 22h-3.2l-3.3-4.3h-2.6V22H9zm2.9-6.6h3.3c1.2 0 1.9-.6 1.9-1.6s-.7-1.6-1.9-1.6h-3.3v3.2z" fill="#F8FAFC"/>
+              <circle cx="23.5" cy="9.5" r="2.2" fill="#FF5C1A"/>
+            </svg>
+          </div>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm font-extrabold tracking-tight truncate">RawVerse Studio</h1>
-          <p id="headerHandle" class="text-[11px] text-muted truncate">@rawverse.official</p>
+          <div class="flex items-baseline gap-1.5">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">RAWVERSE</h1>
+            <span class="font-editorial italic text-xl sm:text-2xl leading-none text-[#FF6D2E]">Studio</span>
+            <span class="hidden sm:inline-flex items-center gap-1 font-mono-tech text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md bg-[#FF5C1A]/15 text-[#FF7A3D] border border-[#FF5C1A]/30 ml-1">PRO OS</span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-muted -mt-0.5">
+            <p id="headerHandle" class="truncate font-medium">@rawverse.official</p>
+            <span class="hidden sm:inline opacity-35">•</span>
+            <span id="studioTimecode" class="hidden sm:inline font-mono-tech text-[10px] tracking-wider text-[#38BDF8]">IST 00:00:00:00</span>
+          </div>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnSyncTop" title="Sync live data from GitHub" class="px-3 py-2 rounded-2xl surface-soft text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+        <button id="btnSyncTop" title="Sync live data from GitHub" class="px-3 py-2 rounded-xl surface-soft text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>Sync</span>
         </button>
-        <button id="btnThemeToggle" title="Switch Light / Dark Mode" class="p-2 rounded-2xl surface-soft active:scale-95 transition" aria-label="Toggle theme">
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        <button id="btnThemeToggle" title="Switch Light / Dark Mode" class="p-2 rounded-xl surface-soft active:scale-95 transition" aria-label="Toggle theme">
+          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
         </button>
-        <span id="connPill" class="px-2.5 py-1.5 rounded-2xl text-[10px] font-bold uppercase tracking-wide bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">Demo</span>
+        <span id="connPill" class="px-2.5 py-1.5 rounded-xl font-mono-tech text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30">Demo</span>
       </div>
     </div>
   </header>
 
-  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
-    <!-- TAB 1: HOME (LIVE STATS + 4 CLEAR BOT BUTTONS) -->
-    <section id="tab-home" class="space-y-4">
-      <!-- Account Bento Card -->
-      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
-        <div class="flex items-center justify-between gap-2">
+  <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
+    <!-- TAB 1: HOME — $100K PRO CINEMA WORKSTATION -->
+    <section id="tab-home" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- LEFT COMMAND WORKSTATION (7 COLS) -->
+      <div class="lg:col-span-7 space-y-4">
+        <!-- OBSIDIAN FLAGSHIP HERO CONSOLE -->
+        <div class="hero-espresso pro-spotlight rounded-[28px] p-5 sm:p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3 relative z-10">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono-tech text-[10px] uppercase tracking-wider text-slate-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399] animate-pulse"></span>
+                ON AIR · IG REELS + YT SHORTS
+              </div>
+              <h2 class="text-3xl sm:text-[36px] font-bold tracking-tight leading-[1.06] mt-3 text-white">
+                Autonomous AI <span class="font-editorial italic font-normal text-[#FF7A3D] text-[38px] sm:text-[42px]">Cinema</span> Engine.
+              </h2>
+              <p id="lastUpdatedText" class="font-mono-tech text-[10px] text-slate-400 mt-1.5">Connect GitHub to sync live stats</p>
+            </div>
+            <div class="text-right shrink-0 space-y-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono-tech text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                24/7 AUTOPILOT
+              </span>
+              <p class="font-mono-tech text-[9px] text-slate-400 uppercase tracking-widest">$0 / MO CLOUD</p>
+            </div>
+          </div>
+
+          <!-- 3 Recessed Telemetry Chambers with Mini Sparklines -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 relative z-10">
+            <div class="hero-stat-tile rounded-2xl p-3 sm:p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <p class="font-mono-tech text-[9px] font-semibold uppercase tracking-widest text-slate-400">Followers</p>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="flex items-end justify-between gap-1">
+                <p id="statFollowers" class="font-mono-tech text-2xl sm:text-3xl font-bold tabular-nums text-white leading-none">—</p>
+                <svg viewBox="0 0 44 16" class="w-10 h-4 text-emerald-400 opacity-80 hidden sm:block" fill="none"><path d="M1 14 L10 11 L18 12 L28 6 L36 7 L43 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div class="hero-stat-tile rounded-2xl p-3 sm:p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <p class="font-mono-tech text-[9px] font-semibold uppercase tracking-widest text-slate-400">IG Posts</p>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>
+              </div>
+              <div class="flex items-end justify-between gap-1">
+                <p id="statPosts" class="font-mono-tech text-2xl sm:text-3xl font-bold tabular-nums text-white leading-none">—</p>
+                <svg viewBox="0 0 44 16" class="w-10 h-4 text-[#38BDF8] opacity-80 hidden sm:block" fill="none"><path d="M1 12 L11 12 L19 8 L29 9 L37 5 L43 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div class="hero-stat-tile rounded-2xl p-3 sm:p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <p class="font-mono-tech text-[9px] font-semibold uppercase tracking-widest text-slate-400">AI Queue</p>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FF5C1A] animate-pulse"></span>
+              </div>
+              <div class="flex items-end justify-between gap-1">
+                <p id="statQueue" class="font-mono-tech text-2xl sm:text-3xl font-bold tabular-nums text-[#FF7A3D] leading-none">0</p>
+                <svg viewBox="0 0 44 16" class="w-10 h-4 text-[#FF7A3D] opacity-85 hidden sm:block" fill="none"><path d="M1 13 L12 9 L20 11 L30 4 L38 6 L43 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Broadcast Telemetry Footer -->
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] text-slate-400 relative z-10">
+            <span>ENGINE <strong class="text-white ml-1">HYPERFRAMES GSAP</strong></span>
+            <span>HOST <strong class="text-[#FF7A3D] ml-1">ROHAN v2</strong></span>
+            <span>MASTER <strong class="text-emerald-400 ml-1">-14 LUFS</strong></span>
+            <span class="hidden sm:inline">RES <strong class="text-[#38BDF8] ml-1">1080×1920</strong></span>
+          </div>
+        </div>
+
+        <!-- DIRECTOR'S LUT & TOPIC CONSOLE -->
+        <div class="surface-card pro-spotlight rounded-[26px] p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-widest text-[#FF6D2E] font-semibold">01 · Creative Direction</p>
+              <h2 class="text-lg font-bold tracking-tight mt-0.5">Story Topic &amp; Cinema LUT Engine</h2>
+            </div>
+            <span id="selectedGenreBadge" class="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-lg bg-[#FF5C1A]/15 text-[#FF7A3D] border border-[#FF5C1A]/30">Auto Mix</span>
+          </div>
+
+          <!-- Genre Editorial Chips -->
+          <div id="genreChips" class="flex flex-wrap gap-1.5">
+            <button type="button" data-genre="auto" data-label="Auto Mix" class="genre-chip px-3 py-1.5 rounded-xl text-[11px] font-bold transition btn-espresso inline-flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3 h-3"></i>Auto Mix</button>
+            <button type="button" data-genre="mystery" data-label="Mystery / Thriller" class="genre-chip px-3 py-1.5 rounded-xl text-[11px] font-bold transition surface-soft inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i>Mystery</button>
+            <button type="button" data-genre="psychology" data-label="Dark Psychology" class="genre-chip px-3 py-1.5 rounded-xl text-[11px] font-bold transition surface-soft inline-flex items-center gap-1.5"><i data-lucide="brain" class="w-3 h-3"></i>Psychology</button>
+            <button type="button" data-genre="facts" data-label="Space &amp; Science" class="genre-chip px-3 py-1.5 rounded-xl text-[11px] font-bold transition surface-soft inline-flex items-center gap-1.5"><i data-lucide="orbit" class="w-3 h-3"></i>Space &amp; Sci</button>
+            <button type="button" data-genre="finance" data-label="Money &amp; Business" class="genre-chip px-3 py-1.5 rounded-xl text-[11px] font-bold transition surface-soft inline-flex items-center gap-1.5"><i data-lucide="landmark" class="w-3 h-3"></i>Money</button>
+            <button type="button" data-genre="history" data-label="Untold History" class="genre-chip px-3 py-1.5 rounded-xl text-[11px] font-bold transition surface-soft inline-flex items-center gap-1.5"><i data-lucide="scroll-text" class="w-3 h-3"></i>History</button>
+            <button type="button" data-genre="lifehacks" data-label="Life Hacks" class="genre-chip px-3 py-1.5 rounded-xl text-[11px] font-bold transition surface-soft inline-flex items-center gap-1.5"><i data-lucide="zap" class="w-3 h-3"></i>Life Hacks</button>
+          </div>
+
+          <!-- Cinema LUT Film-Stock Cartridges (Live-Linked to Monitor) -->
+          <div class="pt-3 border-t border-black/5 dark:border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-muted">Visual Render Profile (Live Preview)</span>
+              <span id="selectedStyleBadge" class="font-mono-tech text-[10px] font-bold text-[#FF7A3D]">Auto Smart</span>
+            </div>
+            <div id="styleChips" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" data-style="auto" data-slabel="Auto Smart" class="style-chip p-2.5 rounded-2xl text-left transition btn-espresso flex items-center gap-2.5">
+                <span class="w-6 h-8 rounded-lg shrink-0 bg-gradient-to-b from-[#FF6D2E] via-[#1C1E29] to-[#38BDF8] border border-white/20"></span>
+                <span class="min-w-0"><span class="block text-[11px] font-bold truncate">Auto Smart</span><span class="block font-mono-tech text-[9px] opacity-70 truncate">ADAPTIVE AI</span></span>
+              </button>
+              <button type="button" data-style="hyperframes_gsap" data-slabel="HyperFrames GSAP" class="style-chip p-2.5 rounded-2xl text-left transition surface-soft flex items-center gap-2.5">
+                <span class="w-6 h-8 rounded-lg shrink-0 bg-gradient-to-b from-[#FF5C1A] to-[#11131A] border border-white/15"></span>
+                <span class="min-w-0"><span class="block text-[11px] font-bold truncate">HyperFrames</span><span class="block font-mono-tech text-[9px] opacity-70 truncate">GSAP 30FPS</span></span>
+              </button>
+              <button type="button" data-style="vox_editorial" data-slabel="Vox Editorial" class="style-chip p-2.5 rounded-2xl text-left transition surface-soft flex items-center gap-2.5">
+                <span class="w-6 h-8 rounded-lg shrink-0 bg-gradient-to-b from-[#F6EFE2] to-[#D97736] border border-black/15"></span>
+                <span class="min-w-0"><span class="block text-[11px] font-bold truncate">Vox Editorial</span><span class="block font-mono-tech text-[9px] opacity-70 truncate">GRAPH PAPER</span></span>
+              </button>
+              <button type="button" data-style="rawverse_toon" data-slabel="3D Toon + Rohan" class="style-chip p-2.5 rounded-2xl text-left transition surface-soft flex items-center gap-2.5">
+                <span class="w-6 h-8 rounded-lg shrink-0 bg-gradient-to-b from-[#FFD394] via-[#B85A26] to-[#24130C] border border-white/15"></span>
+                <span class="min-w-0"><span class="block text-[11px] font-bold truncate">3D Toon</span><span class="block font-mono-tech text-[9px] opacity-70 truncate">ROHAN WORLD</span></span>
+              </button>
+              <button type="button" data-style="kurzgesagt_glow" data-slabel="Kurzgesagt Glow" class="style-chip p-2.5 rounded-2xl text-left transition surface-soft flex items-center gap-2.5">
+                <span class="w-6 h-8 rounded-lg shrink-0 bg-gradient-to-b from-[#38BDF8] via-[#4338CA] to-[#0B1026] border border-white/15"></span>
+                <span class="min-w-0"><span class="block text-[11px] font-bold truncate">Kurzgesagt</span><span class="block font-mono-tech text-[9px] opacity-70 truncate">COSMIC GLOW</span></span>
+              </button>
+              <button type="button" data-style="noir_mystery" data-slabel="Noir Case File" class="style-chip p-2.5 rounded-2xl text-left transition surface-soft flex items-center gap-2.5">
+                <span class="w-6 h-8 rounded-lg shrink-0 bg-gradient-to-b from-[#1A1A1E] via-[#C84B31] to-[#050506] border border-white/15"></span>
+                <span class="min-w-0"><span class="block text-[11px] font-bold truncate">Noir Crime</span><span class="block font-mono-tech text-[9px] opacity-70 truncate">● REC FILE</span></span>
+              </button>
+              <button type="button" data-style="claude_onetake" data-slabel="Claude One-Take" class="style-chip p-2.5 rounded-2xl text-left transition surface-soft flex items-center gap-2.5 sm:col-span-3">
+                <span class="w-6 h-8 rounded-lg shrink-0 bg-gradient-to-b from-[#FFA566] via-[#2B1B15] to-[#0E0A08] border border-white/15"></span>
+                <span class="min-w-0 flex-1 flex items-center justify-between gap-2">
+                  <span><span class="block text-[11px] font-bold">Claude One-Take Spotlight</span><span class="block font-mono-tech text-[9px] opacity-70">MINIMAL SPOTLIGHT STAGE · HIGH RETENTION</span></span>
+                  <span class="font-mono-tech text-[9px] uppercase tracking-wider text-[#FF7A3D] hidden sm:inline">SIGNATURE</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Director Prompt Command Bar -->
+          <div class="flex gap-2 pt-1">
+            <input id="customTopicInput" type="text" placeholder="Type any story idea to preview live on monitor..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl input-field text-xs font-medium" />
+            <button id="btnGenerateTopic" type="button" class="px-5 py-2.5 rounded-xl btn-caramel text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              <span>Generate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STREAM-DECK HARDWARE SWITCHBOARD -->
+        <div class="surface-card pro-spotlight rounded-[26px] p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-widest text-[#FF6D2E] font-semibold">02 · Broadcast Control Surface</p>
+              <h2 class="text-lg font-bold tracking-tight mt-0.5">1-Tap Cloud Automation Deck</h2>
+            </div>
+            <span class="font-mono-tech text-[10px] text-muted px-2.5 py-1 rounded-lg surface-soft">ZERO GITHUB UI</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button id="btnRunAudit" class="hardware-deck-btn p-4 rounded-2xl btn-espresso text-left space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-black/10 dark:bg-black/15 flex items-center justify-center"><i data-lucide="scan-search" class="w-4 h-4"></i></span>
+                <span class="font-mono-tech text-[10px] font-bold opacity-75 tracking-widest">01 / AUDIT</span>
+              </div>
+              <div>
+                <p class="text-sm font-bold leading-tight">AI Audit &amp; Scripts</p>
+                <p class="text-[11px] opacity-75 leading-snug mt-0.5">Refresh IG stats + draft 60–90s stories</p>
+              </div>
+            </button>
+
+            <button id="btnRunMaker" class="hardware-deck-btn p-4 rounded-2xl btn-caramel text-left space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center"><i data-lucide="clapperboard" class="w-4 h-4"></i></span>
+                <span class="font-mono-tech text-[10px] font-bold opacity-90 tracking-widest">02 / RENDER</span>
+              </div>
+              <div>
+                <p class="text-sm font-bold leading-tight">Build AI Videos</p>
+                <p class="text-[11px] opacity-90 leading-snug mt-0.5">Render approved scripts to AI Queue</p>
+              </div>
+            </button>
+
+            <button id="btnRunPublish" class="hardware-deck-btn p-4 rounded-2xl surface-soft hover:border-[#FF5C1A] text-left space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-[#FF5C1A]/15 text-[#FF7A3D] flex items-center justify-center"><i data-lucide="send" class="w-4 h-4"></i></span>
+                <span class="font-mono-tech text-[10px] font-bold text-muted tracking-widest">03 / SHIP</span>
+              </div>
+              <div>
+                <p class="text-sm font-bold leading-tight">Publish Reel Now</p>
+                <p class="text-[11px] text-muted leading-snug mt-0.5">Dual-post next MP4 to IG + Shorts</p>
+              </div>
+            </button>
+
+            <button id="btnOpenQueueQuick" class="hardware-deck-btn p-4 rounded-2xl surface-soft hover:border-[#FF5C1A] text-left space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-[#38BDF8]/15 text-[#38BDF8] flex items-center justify-center"><i data-lucide="film" class="w-4 h-4"></i></span>
+                <span id="quickQueueBadge" class="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FF5C1A]/15 text-[#FF7A3D]">0 ready</span>
+              </div>
+              <div>
+                <p class="text-sm font-bold leading-tight">Open AI Queue</p>
+                <p class="text-[11px] text-muted leading-snug mt-0.5">Preview, download &amp; manage MP4s</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ACTIVE GROWTH PLAYBOOK -->
+        <div class="surface-card pro-spotlight rounded-[26px] p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-2.5">
+            <div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">03 · Active Playbook</p>
+              <h2 class="text-lg font-bold tracking-tight mt-0.5">AI Growth Strategy</h2>
+            </div>
+            <button id="btnGoScripts" class="px-3 py-1.5 rounded-xl surface-soft text-xs font-bold text-[#FF7A3D] flex items-center gap-1 hover:border-[#FF5C1A]">
+              Scripts <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <p id="strategySummary" class="text-xs leading-relaxed text-muted"></p>
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-widest text-muted">Live Account</p>
-            <p id="lastUpdatedText" class="text-xs text-muted mt-0.5">Connect GitHub to sync live stats</p>
+            <p class="font-mono-tech text-[10px] uppercase tracking-widest font-semibold text-muted mb-2">Best Posting Windows (IST)</p>
+            <div id="bestTimesContainer" class="flex flex-wrap gap-1.5"></div>
           </div>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">24/7 Cloud</span>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="surface-soft rounded-2xl p-3 text-center">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Followers</p>
-            <p id="statFollowers" class="text-xl font-extrabold mt-0.5">—</p>
-          </div>
-          <div class="surface-soft rounded-2xl p-3 text-center">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-muted">IG Posts</p>
-            <p id="statPosts" class="text-xl font-extrabold mt-0.5">—</p>
-          </div>
-          <div class="surface-soft rounded-2xl p-3 text-center">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-muted">In AI Queue</p>
-            <p id="statQueue" class="text-xl font-extrabold mt-0.5 text-[#B5693B] dark:text-[#E7C29B]">0</p>
-          </div>
-        </div>
-
-        <p class="text-[11px] text-muted leading-snug">
-          Cleaned your Instagram posts? Tap <strong>AI Audit</strong> below to pull your fresh live post count from Instagram.
-        </p>
-      </div>
-
-      <!-- Topic Studio: Choose Genre or Custom Topic -->
-      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold flex items-center gap-2">
-            <i data-lucide="sparkles" class="w-4 h-4 text-[#B5693B] dark:text-[#E7C29B]"></i>
-            Choose Reel Topic
-          </h2>
-          <span id="selectedGenreBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B5693B]/15 text-[#B5693B] dark:text-[#E7C29B]">Auto Mix</span>
-        </div>
-
-        <div id="genreChips" class="flex flex-wrap gap-1.5">
-          <button type="button" data-genre="auto" data-label="Auto Mix" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition btn-espresso">✨ Auto Mix</button>
-          <button type="button" data-genre="mystery" data-label="Mystery / Thriller" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">🕵️ Mystery</button>
-          <button type="button" data-genre="psychology" data-label="Dark Psychology" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">🧠 Psychology</button>
-          <button type="button" data-genre="facts" data-label="Space &amp; Science" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">🚀 Space &amp; Sci</button>
-          <button type="button" data-genre="finance" data-label="Money &amp; Business" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">💰 Money</button>
-          <button type="button" data-genre="history" data-label="Untold History" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">🏛️ History</button>
-          <button type="button" data-genre="lifehacks" data-label="Life Hacks" class="genre-chip px-3 py-1.5 rounded-full text-[11px] font-bold transition surface-soft">⚡ Life Hacks</button>
-        </div>
-
-        <div class="flex gap-2">
-          <input id="customTopicInput" type="text" placeholder="Optional: type any topic (e.g. Bermuda Triangle pilot story)..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl surface-soft text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#B5693B]" />
-          <button id="btnGenerateTopic" type="button" class="px-4 py-2.5 rounded-2xl btn-caramel text-xs font-extrabold whitespace-nowrap active:scale-[0.98] transition shadow-sm">
-            Generate
-          </button>
+          <ul id="pillarsContainer" class="space-y-1.5 text-xs"></ul>
         </div>
       </div>
 
-      <!-- 4 Cleanly Separated 1-Tap Bot Controls -->
-      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold flex items-center gap-2">
-            <i data-lucide="zap" class="w-4 h-4 text-[#B5693B] dark:text-[#E7C29B]"></i>
-            1-Tap Bot Controls
-          </h2>
-          <span class="text-[11px] text-muted font-medium">No GitHub needed</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="btnRunAudit" class="p-3.5 rounded-2xl btn-espresso text-left space-y-1 active:scale-[0.98] transition shadow-sm">
-            <div class="flex items-center justify-between">
-              <i data-lucide="scan-search" class="w-5 h-5"></i>
-              <span class="text-[10px] font-bold opacity-75">STEP 1</span>
+      <!-- RIGHT STICKY STAGE (5 COLS): PRO 9:16 MONITOR + MULTI-TRACK NLE TIMELINE + 60FPS SPECTRUM -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-20">
+        <div id="directorMonitor" class="monitor-chassis rounded-[30px] p-4 space-y-3">
+          <!-- Monitor Hardware Header -->
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#FF5C1A] shadow-[0_0_10px_#FF5C1A] animate-pulse"></span>
+              <span class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-slate-200">PGM Monitor · 9:16</span>
             </div>
-            <p class="text-sm font-extrabold leading-tight">AI Audit &amp; Scripts</p>
-            <p class="text-[11px] opacity-80 leading-tight">Refresh IG count + draft 60–90s stories</p>
-          </button>
-
-          <button id="btnRunMaker" class="p-3.5 rounded-2xl btn-caramel text-left space-y-1 active:scale-[0.98] transition shadow-sm">
-            <div class="flex items-center justify-between">
-              <i data-lucide="clapperboard" class="w-5 h-5"></i>
-              <span class="text-[10px] font-bold opacity-80">STEP 2</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btnVfMood" type="button" class="px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 font-mono-tech text-[9px] uppercase tracking-wider text-slate-200 transition">Mood: Curious</button>
+              <button id="btnVfPlayPause" type="button" title="Play / Pause live monitor" class="p-1.5 rounded-lg bg-[#FF5C1A]/20 hover:bg-[#FF5C1A]/35 border border-[#FF5C1A]/40 text-[#FF8A50] transition">
+                <i id="vfPlayIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+              </button>
             </div>
-            <p class="text-sm font-extrabold leading-tight">Build AI Videos</p>
-            <p class="text-[11px] opacity-85 leading-tight">Render approved scripts to AI Queue</p>
-          </button>
+          </div>
 
-          <button id="btnRunPublish" class="p-3.5 rounded-2xl surface-soft hover:border-[#B5693B] text-left space-y-1 active:scale-[0.98] transition">
-            <div class="flex items-center justify-between">
-              <i data-lucide="send" class="w-5 h-5 text-[#B5693B] dark:text-[#E7C29B]"></i>
-              <span class="text-[10px] font-bold text-muted">STEP 3</span>
+          <!-- 9:16 Live Animated Stage -->
+          <div id="vfScreen" class="vf-screen vf-theme-auto flex flex-col justify-between p-4 select-none">
+            <!-- Retention Progress Bar -->
+            <div class="absolute top-0 inset-x-0 h-1 bg-black/40 z-20">
+              <div id="vfProgressBar" class="h-full bg-gradient-to-r from-[#FF5C1A] via-[#FF9955] to-white transition-all duration-300" style="width:24%"></div>
             </div>
-            <p class="text-sm font-extrabold leading-tight">Publish Reel Now</p>
-            <p class="text-[11px] text-muted leading-tight">Post next MP4 from AI Queue to IG</p>
-          </button>
 
-          <button id="btnOpenQueueQuick" class="p-3.5 rounded-2xl surface-soft hover:border-[#B5693B] text-left space-y-1 active:scale-[0.98] transition">
-            <div class="flex items-center justify-between">
-              <i data-lucide="film" class="w-5 h-5 text-[#B5693B] dark:text-[#E7C29B]"></i>
-              <span id="quickQueueBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#B5693B]/15 text-[#B5693B] dark:text-[#E7C29B]">0 ready</span>
+            <!-- Cinema Safe-Area Corner Brackets -->
+            <span class="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-current opacity-30 pointer-events-none"></span>
+            <span class="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-current opacity-30 pointer-events-none"></span>
+            <span class="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-current opacity-30 pointer-events-none"></span>
+            <span class="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-current opacity-30 pointer-events-none"></span>
+
+            <!-- Top Overlay: Style Codec Badge + Watermark -->
+            <div class="relative z-10 flex items-center justify-between gap-2 pt-1">
+              <span id="vfStyleTag" class="font-mono-tech text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md bg-black/50 text-[#FF9955] border border-white/15 backdrop-blur-md">HYPERFRAMES GSAP</span>
+              <span class="font-mono-tech text-[9px] tracking-wider opacity-60">@rawverse.official</span>
             </div>
-            <p class="text-sm font-extrabold leading-tight">Open AI Queue</p>
-            <p class="text-[11px] text-muted leading-tight">Preview, download &amp; manage MP4s</p>
-          </button>
-        </div>
-      </div>
 
-      <!-- AI Strategy Card -->
-      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold flex items-center gap-2">
-            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
-            AI Growth Strategy
-          </h2>
-          <button id="btnGoScripts" class="text-xs font-bold text-[#B5693B] dark:text-[#E7C29B] flex items-center gap-1">
-            Scripts <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-          </button>
+            <!-- Center Stage: Tilted Callout + Animated SVG Host ROHAN -->
+            <div class="relative z-10 flex flex-col items-center justify-center my-auto space-y-2.5 py-1">
+              <div id="vfCallout" class="px-3 py-1 rounded-xl bg-[#FAF5EC] text-[#140E0C] border-2 border-[#140E0C] shadow-lg -rotate-2 font-extrabold text-[10px] uppercase tracking-wider">
+                NEW EPISODE · AUTO MIX
+              </div>
+
+              <div class="relative w-32 h-32 flex items-center justify-center">
+                <div class="absolute inset-1 rounded-full bg-[#FF5C1A]/30 blur-xl"></div>
+                <svg viewBox="0 0 160 160" class="w-32 h-32 relative z-10 drop-shadow-2xl" aria-label="Rohan animated studio host">
+                  <path d="M32 146 C34 114, 54 104, 80 104 C106 104, 126 114, 128 146 Z" fill="#E8621E" stroke="#18121E" stroke-width="4.5" stroke-linejoin="round"/>
+                  <path d="M68 112 L66 132 M92 112 L94 132" stroke="#FAF5EC" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M62 104 Q80 118 98 104" fill="#BA4810" stroke="#18121E" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="44" y="28" width="72" height="80" rx="34" fill="#F5CFA8" stroke="#18121E" stroke-width="4.5"/>
+                  <path d="M44 58 C42 32, 62 20, 84 22 C104 24, 118 36, 116 56 C108 44, 96 40, 82 42 C66 44, 54 46, 44 58 Z" fill="#18121E"/>
+                  <path id="rohanBrowL" d="M56 54 Q64 49 72 53" stroke="#18121E" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                  <path id="rohanBrowR" d="M88 53 Q96 49 104 54" stroke="#18121E" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                  <circle cx="64" cy="67" r="11" fill="#FFFFFF" fill-opacity="0.22" stroke="#18121E" stroke-width="3.5"/>
+                  <circle cx="96" cy="67" r="11" fill="#FFFFFF" fill-opacity="0.22" stroke="#18121E" stroke-width="3.5"/>
+                  <line x1="75" y1="67" x2="85" y2="67" stroke="#18121E" stroke-width="3.5"/>
+                  <circle class="rohan-eye" cx="64" cy="67" r="3.6" fill="#18121E"/>
+                  <circle class="rohan-eye" cx="96" cy="67" r="3.6" fill="#18121E"/>
+                  <circle cx="65.5" cy="65.5" r="1.2" fill="#FFFFFF"/>
+                  <circle cx="97.5" cy="65.5" r="1.2" fill="#FFFFFF"/>
+                  <ellipse id="rohanMouth" class="rohan-mouth-live" cx="80" cy="89" rx="7.5" ry="5.5" fill="#18121E"/>
+                  <ellipse cx="80" cy="91" rx="4" ry="2" fill="#E8621E"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Kinetic 3-Word Boxed Captions -->
+            <div class="relative z-10 pb-1.5 space-y-1.5 text-center">
+              <div id="vfCaptions" class="inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-2xl bg-[#090B10]/90 border border-white/15 shadow-xl">
+                <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold text-white">RAAT</span>
+                <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-[#FF5C1A] text-white shadow">KE</span>
+                <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold text-white">2 BAJE</span>
+              </div>
+              <p id="vfTopicLine" class="font-mono-tech text-[9px] uppercase tracking-wider opacity-70 truncate px-2">CLICK TIMELINE BELOW TO SCRUB</p>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE MULTI-TRACK NLE TIMELINE SCRUBBER -->
+          <div id="nleTimeline" title="Click anywhere to scrub timeline" class="relative rounded-2xl bg-[#07080C] border border-white/10 p-2.5 space-y-1.5 cursor-pointer select-none overflow-hidden">
+            <div class="flex items-center justify-between font-mono-tech text-[9px] text-slate-400 px-0.5">
+              <span>NLE TIMELINE · 30FPS</span>
+              <span id="nlePlayheadTc" class="text-[#FF7A3D]">00:00:04:12 / 00:01:15:00</span>
+            </div>
+            <!-- 3 Mini Cinema Tracks -->
+            <div class="relative space-y-1 pt-0.5">
+              <!-- Live Playhead Line -->
+              <div id="nlePlayhead" class="absolute top-0 bottom-0 w-[2px] bg-[#FF5C1A] shadow-[0_0_8px_#FF5C1A] z-20 pointer-events-none transition-all duration-300" style="left:24%">
+                <span class="absolute -top-1 -left-[3px] w-2 h-2 rounded-full bg-[#FF5C1A]"></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono-tech text-[8px] text-slate-500 w-6">V1</span>
+                <div class="flex-1 h-3 rounded bg-white/[0.04] flex gap-1 p-[2px]">
+                  <span class="w-1/3 h-full rounded-sm bg-[#FF5C1A]/55"></span>
+                  <span class="w-1/3 h-full rounded-sm bg-[#FF5C1A]/35"></span>
+                  <span class="w-1/3 h-full rounded-sm bg-[#FF5C1A]/65"></span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono-tech text-[8px] text-slate-500 w-6">T1</span>
+                <div class="flex-1 h-2.5 rounded bg-white/[0.04] flex gap-1 p-[2px]">
+                  <span class="w-1/4 h-full rounded-sm bg-[#38BDF8]/55"></span>
+                  <span class="w-1/4 h-full rounded-sm bg-[#38BDF8]/40"></span>
+                  <span class="w-1/4 h-full rounded-sm bg-[#38BDF8]/65"></span>
+                  <span class="w-1/4 h-full rounded-sm bg-[#38BDF8]/45"></span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono-tech text-[8px] text-slate-500 w-6">A1</span>
+                <div class="flex-1 h-2.5 rounded bg-white/[0.04] p-[2px]">
+                  <div class="w-full h-full rounded-sm bg-emerald-500/45"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL-TIME 60FPS CANVAS AUDIO SPECTRUM ANALYZER -->
+          <div class="flex items-center justify-between gap-3 px-1 pt-0.5">
+            <div>
+              <p class="font-mono-tech text-[9px] uppercase tracking-widest text-slate-400">Audio Master</p>
+              <p class="font-mono-tech text-[11px] font-bold text-white">-14 LUFS · STEREO</p>
+            </div>
+            <canvas id="vfSpectrumCanvas" width="160" height="32" class="w-40 h-8 rounded-lg bg-black/40 border border-white/10"></canvas>
+          </div>
         </div>
-        <p id="strategySummary" class="text-xs leading-relaxed text-muted"></p>
-        <div>
-          <p class="text-[10px] uppercase tracking-wider font-bold text-muted mb-1.5">Best Posting Times (IST)</p>
-          <div id="bestTimesContainer" class="flex flex-wrap gap-1.5"></div>
-        </div>
-        <ul id="pillarsContainer" class="space-y-1.5 text-xs"></ul>
-      </div>
+      </aside>
     </section>
 
     <!-- TAB 2: SCRIPTS PIPELINE (CLEAR 4-STAGE SEPARATION) -->
-    <section id="tab-scripts" class="hidden space-y-3.5">
+    <section id="tab-scripts" class="hidden max-w-3xl mx-auto space-y-4">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div>
           <h2 class="text-base font-extrabold">Story Pipeline</h2>
@@ -293,7 +739,7 @@
     </section>
 
     <!-- TAB 3: AI QUEUE & LIVE RUNS -->
-    <section id="tab-queue" class="hidden space-y-4">
+    <section id="tab-queue" class="hidden max-w-3xl mx-auto space-y-4">
       <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -330,7 +776,7 @@
 
     <!-- TAB 4: CONNECT (GITHUB SETTINGS) -->
     <!-- TAB: NIGHTLY GROWTH AUDIT -->
-    <section id="tab-growth" class="hidden space-y-4">
+    <section id="tab-growth" class="hidden max-w-3xl mx-auto space-y-4">
       <!-- Audit Hero Card -->
       <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-start justify-between gap-2">
@@ -498,7 +944,7 @@
       </div>
     </section>
 
-    <section id="tab-connect" class="hidden space-y-4">
+    <section id="tab-connect" class="hidden max-w-2xl mx-auto space-y-4">
       <div class="surface-card rounded-3xl p-5 space-y-4 shadow-sm">
         <div>
           <h2 class="text-base font-extrabold">Connect GitHub Bot</h2>
@@ -550,10 +996,10 @@
     </section>
   </main>
 
-  <!-- BOTTOM NAVIGATION DOCK -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 dock-bar">
-    <div class="max-w-xl mx-auto grid grid-cols-5 px-1.5 py-2">
-      <button data-tab="home" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center gap-0.5 text-[#3B2318] dark:text-[#E7C29B] font-bold">
+  <!-- FLOATING GLASS PILL NAVIGATION DOCK -->
+  <nav class="fixed bottom-3 inset-x-0 z-30 px-3 pointer-events-none">
+    <div class="max-w-md mx-auto grid grid-cols-5 gap-1 px-2 py-1.5 rounded-[28px] floating-dock pointer-events-auto">
+      <button data-tab="home" class="nav-btn nav-active py-2 rounded-2xl flex flex-col items-center gap-0.5 font-bold">
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[10px]">Home</span>
       </button>
@@ -750,7 +1196,7 @@
       activeTab: "home",
       filter: "pending_approval",
       connected: false,
-      theme: "light"
+      theme: "dark"
     };
 
     function applyTheme(mode) {
@@ -773,14 +1219,14 @@
     function loadSavedConfig() {
       try {
         const savedTheme = localStorage.getItem("rawverse_theme");
-        applyTheme(savedTheme || "light");
+        applyTheme(savedTheme || "dark");
         const raw = localStorage.getItem("ig_manager_gh_cfg");
         if (raw) {
           const parsed = JSON.parse(raw);
           state.config = { ...state.config, ...parsed };
         }
       } catch (_) {
-        applyTheme("light");
+        applyTheme("dark");
       }
       document.getElementById("inpOwner").value = state.config.owner || "Keyurmor45";
       document.getElementById("inpRepo").value = state.config.repo || "ig-reels-bot";
@@ -833,6 +1279,7 @@
       if (!state.config.token) {
         state.connected = false;
         renderAll();
+      initDirectorViewfinder();
         return;
       }
       try {
@@ -915,11 +1362,13 @@
 
     let selectedGenre = "auto";
     let selectedGenreLabel = "Auto Mix";
+    let selectedVideoStyle = "auto";
+    let selectedVideoStyleLabel = "Auto Smart";
 
     function getTopicWorkflowInputs() {
       const topicEl = document.getElementById("customTopicInput");
       const topicVal = topicEl ? topicEl.value.trim() : "";
-      return { topic: topicVal, genre: selectedGenre };
+      return { topic: topicVal, genre: selectedGenre, video_style: selectedVideoStyle };
     }
 
     async function triggerWorkflow(workflowFile, label, inputs = null) {
@@ -995,10 +1444,8 @@
       });
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.tab === tab;
-        btn.classList.toggle("text-[#3B2318]", active);
-        btn.classList.toggle("dark:text-[#E7C29B]", active);
+        btn.classList.toggle("nav-active", active);
         btn.classList.toggle("font-bold", active);
-        btn.classList.toggle("text-muted", !active);
       });
       if (window.lucide) lucide.createIcons();
     }
@@ -1423,6 +1870,21 @@
       document.getElementById("btnOpenQueueQuick").addEventListener("click", () => switchTab("queue"));
 
       // 3 Workflow Triggers
+      document.querySelectorAll(".style-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          selectedVideoStyle = chip.dataset.style || "auto";
+          selectedVideoStyleLabel = chip.dataset.slabel || "Auto Smart";
+          document.querySelectorAll(".style-chip").forEach((c) => {
+            const on = c === chip;
+            c.classList.toggle("btn-espresso", on);
+            c.classList.toggle("surface-soft", !on);
+          });
+          const sb = document.getElementById("selectedStyleBadge");
+          if (sb) sb.textContent = selectedVideoStyleLabel;
+          showToast(`Video style set to ${selectedVideoStyleLabel}`);
+        });
+      });
+
       document.querySelectorAll(".genre-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
           selectedGenre = chip.dataset.genre || "auto";
@@ -1687,6 +2149,223 @@
         switchTab("home");
         showToast("Switched to Demo Mode.");
       });
+    }
+
+
+    // ===== LIVE DIRECTOR'S VIEWFINDER + NLE TIMELINE + 60FPS SPECTRUM ENGINE =====
+    const VF_HOOKS = {
+      auto: ["RAAT KE 2 BAJE", "EK UNKNOWN CALL", "JO SAB BADAL DEGA"],
+      mystery: ["BERMUDA TRIANGLE MEIN", "PILOT NE DEKHA", "GAYAB HOTA ISLAND"],
+      psychology: ["DARK PSYCHOLOGY TRICK", "LOG TUMHE KABHI", "IGNORE NAHI KARENGE"],
+      facts: ["NASA NE CHHUPAYA", "SPACE KA SABSE", "DARAWNA SIGNAL"],
+      finance: ["MIDDLE CLASS TRAP", "AMIR LOG YEH", "RULE FOLLOW KARTE"],
+      history: ["1947 KA SECRET", "JO TEXTBOOKS NE", "KABHI NAHI BATAYA"],
+      lifehacks: ["30 SECOND HACK", "JO TUMHARA ROZ", "2 GHANTE BACHAYEGA"]
+    };
+    const VF_STYLE_LABELS = {
+      auto: "AUTO SMART · HYPERFRAMES",
+      hyperframes_gsap: "HYPERFRAMES · GSAP 30FPS",
+      vox_editorial: "VOX EDITORIAL · GRAPH PAPER",
+      rawverse_toon: "3D TOON · ROHAN WORLD",
+      kurzgesagt_glow: "KURZGESAGT · COSMIC GLOW",
+      noir_mystery: "● REC CASE FILE #042",
+      claude_onetake: "CLAUDE ONE-TAKE · SPOTLIGHT"
+    };
+    let vfPhraseIdx = 0;
+    let vfWordIdx = 0;
+    let vfProgressPct = 18;
+    let vfPaused = false;
+    let vfMoodIdx = 0;
+    const VF_MOODS = [
+      { name: "Curious", l: "M56 54 Q64 49 72 53", r: "M88 53 Q96 49 104 54" },
+      { name: "Shocked", l: "M56 50 Q64 43 72 49", r: "M88 49 Q96 43 104 50" },
+      { name: "Smirk",   l: "M56 55 Q64 53 72 55", r: "M88 52 Q96 48 104 51" }
+    ];
+
+    function updateViewfinderTheme() {
+      const scr = document.getElementById("vfScreen");
+      if (!scr) return;
+      scr.className = scr.className.replace(/vf-theme-[a-z0-9_]+/g, "").trim() + " vf-theme-" + (selectedVideoStyle || "auto");
+      const tag = document.getElementById("vfStyleTag");
+      if (tag) tag.textContent = VF_STYLE_LABELS[selectedVideoStyle] || "HYPERFRAMES GSAP";
+      const callout = document.getElementById("vfCallout");
+      if (callout) {
+        const custom = (document.getElementById("customTopicInput")?.value || "").trim();
+        callout.textContent = custom ? ("STORY · " + custom.slice(0, 24).toUpperCase()) : ("EPISODE · " + (selectedGenreLabel || "AUTO MIX").toUpperCase());
+      }
+      const topicLine = document.getElementById("vfTopicLine");
+      if (topicLine) {
+        topicLine.textContent = `${(selectedVideoStyleLabel || "Auto Smart").toUpperCase()} · ${(selectedGenreLabel || "Auto Mix").toUpperCase()}`;
+      }
+    }
+
+    function syncTimelineUI() {
+      const ph = document.getElementById("nlePlayhead");
+      const pb = document.getElementById("vfProgressBar");
+      const tc = document.getElementById("nlePlayheadTc");
+      if (ph) ph.style.left = vfProgressPct + "%";
+      if (pb) pb.style.width = vfProgressPct + "%";
+      if (tc) {
+        const sec = Math.floor((vfProgressPct / 100) * 75);
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        const ff = String((vfWordIdx * 7) % 30).padStart(2, "0");
+        tc.textContent = `00:${mm}:${ss}:${ff} / 00:01:15:00`;
+      }
+    }
+
+    function renderViewfinderCaption() {
+      const capEl = document.getElementById("vfCaptions");
+      if (!capEl) return;
+      const custom = (document.getElementById("customTopicInput")?.value || "").trim();
+      let words = [];
+      if (custom) {
+        const parts = custom.toUpperCase().split(/\s+/).filter(Boolean);
+        const start = (vfPhraseIdx * 3) % Math.max(1, parts.length);
+        words = parts.slice(start, start + 3);
+        if (words.length < 2 && parts.length > 0) words = parts.slice(0, 3);
+      } else {
+        const list = VF_HOOKS[selectedGenre] || VF_HOOKS.auto;
+        words = list[vfPhraseIdx % list.length].split(" ");
+      }
+      const activeIdx = vfWordIdx % Math.max(1, words.length);
+      capEl.innerHTML = words.map((w, i) => {
+        const cls = i === activeIdx
+          ? "px-2 py-0.5 rounded-lg text-xs font-extrabold bg-[#FF5C1A] text-white shadow scale-105 transition-transform"
+          : "px-2 py-0.5 rounded-lg text-xs font-extrabold text-white";
+        return `<span class="${cls}">${escapeHtml(w)}</span>`;
+      }).join("");
+    }
+
+    function initSpectrumCanvas() {
+      const canvas = document.getElementById("vfSpectrumCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const bars = 24;
+      const heights = Array.from({ length: bars }, (_, i) => 6 + ((i * 7) % 16));
+      let t = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const bw = (canvas.width - 12) / bars;
+        if (!vfPaused) t += 0.12;
+        for (let i = 0; i < bars; i++) {
+          const target = vfPaused ? 4 : (6 + Math.abs(Math.sin(t + i * 0.45) * Math.cos(t * 0.6 + i * 0.25)) * 22);
+          heights[i] += (target - heights[i]) * 0.22;
+          const h = Math.max(3, heights[i]);
+          const x = 6 + i * bw;
+          const y = canvas.height - h - 3;
+          const grad = ctx.createLinearGradient(0, y, 0, canvas.height);
+          grad.addColorStop(0, "#FFD0B0");
+          grad.addColorStop(0.45, "#FF5C1A");
+          grad.addColorStop(1, "rgba(255, 92, 26, 0.25)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(x, y, Math.max(2, bw - 2.2), h, 2) : ctx.rect(x, y, Math.max(2, bw - 2.2), h);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function initDirectorViewfinder() {
+      updateViewfinderTheme();
+      renderViewfinderCaption();
+      syncTimelineUI();
+      initSpectrumCanvas();
+
+      // Mouse-tracking specular spotlight on pro panels
+      document.querySelectorAll(".pro-spotlight").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top) + "px");
+        });
+      });
+
+      // Live IST SMPTE Studio Timecode
+      const tcEl = document.getElementById("studioTimecode");
+      if (tcEl) {
+        let frame = 0;
+        setInterval(() => {
+          const now = new Date();
+          const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (5.5 * 3600000));
+          const pad = (n) => String(n).padStart(2, "0");
+          frame = (frame + 6) % 30;
+          tcEl.textContent = `IST ${pad(ist.getHours())}:${pad(ist.getMinutes())}:${pad(ist.getSeconds())}:${pad(frame)}`;
+        }, 200);
+      }
+
+      // Live Kinetic Caption & Playhead Cycler
+      setInterval(() => {
+        if (vfPaused) return;
+        vfWordIdx++;
+        if (vfWordIdx % 3 === 0) vfPhraseIdx++;
+        vfProgressPct = (vfProgressPct + 3.5) % 100;
+        if (vfProgressPct < 4) vfProgressPct = 4;
+        renderViewfinderCaption();
+        syncTimelineUI();
+      }, 620);
+
+      // Interactive NLE Timeline Scrubbing
+      const nle = document.getElementById("nleTimeline");
+      if (nle) {
+        nle.addEventListener("click", (e) => {
+          const rect = nle.getBoundingClientRect();
+          const pct = Math.max(4, Math.min(98, ((e.clientX - rect.left) / rect.width) * 100));
+          vfProgressPct = Math.round(pct);
+          vfPhraseIdx = Math.floor((vfProgressPct / 100) * 3);
+          vfWordIdx = Math.floor((vfProgressPct / 100) * 9);
+          syncTimelineUI();
+          renderViewfinderCaption();
+        });
+      }
+
+      // Sync Viewfinder when chips or custom topic change
+      document.querySelectorAll(".style-chip, .genre-chip").forEach((el) => {
+        el.addEventListener("click", () => {
+          setTimeout(() => {
+            vfPhraseIdx = 0; vfWordIdx = 0; vfProgressPct = 10;
+            updateViewfinderTheme();
+            renderViewfinderCaption();
+            syncTimelineUI();
+          }, 0);
+        });
+      });
+      const topicInp = document.getElementById("customTopicInput");
+      if (topicInp) {
+        topicInp.addEventListener("input", () => {
+          updateViewfinderTheme();
+          renderViewfinderCaption();
+        });
+      }
+
+      // Play/Pause & Mood Controls on Monitor Bezel
+      const btnPP = document.getElementById("btnVfPlayPause");
+      if (btnPP) {
+        btnPP.addEventListener("click", () => {
+          vfPaused = !vfPaused;
+          const mon = document.getElementById("directorMonitor");
+          if (mon) mon.classList.toggle("vf-paused", vfPaused);
+          const ic = document.getElementById("vfPlayIcon");
+          if (ic) {
+            ic.setAttribute("data-lucide", vfPaused ? "play" : "pause");
+            if (window.lucide) lucide.createIcons();
+          }
+        });
+      }
+      const btnMood = document.getElementById("btnVfMood");
+      if (btnMood) {
+        btnMood.addEventListener("click", () => {
+          vfMoodIdx = (vfMoodIdx + 1) % VF_MOODS.length;
+          const m = VF_MOODS[vfMoodIdx];
+          btnMood.textContent = "Mood: " + m.name;
+          const bl = document.getElementById("rohanBrowL");
+          const br = document.getElementById("rohanBrowR");
+          if (bl) bl.setAttribute("d", m.l);
+          if (br) br.setAttribute("d", m.r);
+        });
+      }
     }
 
     window.addEventListener("DOMContentLoaded", () => {
