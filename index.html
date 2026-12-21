@@ -366,13 +366,97 @@
         </button>
       </div>
 
-      <!-- Honest Diagnosis -->
-      <div class="surface-card rounded-3xl p-4 space-y-2 shadow-sm">
-        <h3 class="text-sm font-extrabold flex items-center gap-2">
-          <i data-lucide="stethoscope" class="w-4 h-4 text-[#B5693B] dark:text-[#E7C29B]"></i>
-          Why Views &amp; Followers Are Here
-        </h3>
-        <p id="auditDiagnosis" class="text-xs leading-relaxed text-muted"></p>
+      <!-- 5-Pillar Account Examination Scorecard -->
+      <div class="surface-card rounded-3xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold flex items-center gap-2">
+            <i data-lucide="stethoscope" class="w-4 h-4 text-[#B5693B] dark:text-[#E7C29B]"></i>
+            Full Account Examination
+          </h3>
+          <span class="text-[10px] font-bold uppercase text-muted">5-Pillar Audit</span>
+        </div>
+        <div id="auditScorecard" class="space-y-2"></div>
+        <p id="auditDiagnosis" class="text-xs leading-relaxed text-muted pt-1 border-t border-black/5 dark:border-white/10"></p>
+      </div>
+
+      <!-- Owner-Mode Strategy Package (1-Tap Confirm & Apply) -->
+      <div class="surface-card rounded-3xl p-4 space-y-3.5 shadow-sm border-2 border-[#B5693B]/35 dark:border-[#E7C29B]/35">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#B5693B] dark:text-[#E7C29B]">Owner-Mode Strategy Package</p>
+            <h3 id="stratHeadline" class="text-sm font-extrabold mt-0.5 leading-snug">Loading Strategy...</h3>
+          </div>
+          <span id="stratStatusBadge" class="shrink-0 px-2.5 py-1 rounded-xl text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300">Pending Approval</span>
+        </div>
+
+        <p id="stratOwnerVerdict" class="text-xs leading-relaxed text-muted"></p>
+
+        <!-- 7-Day Target KPIs -->
+        <div id="stratTargetsRow" class="grid grid-cols-3 gap-2"></div>
+
+        <!-- Content Mix Pillars -->
+        <div class="space-y-1.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Confirmed Content Mix</p>
+          <div id="stratContentMix" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Auto-Enforced Bot Rules -->
+        <div class="surface-soft rounded-2xl p-3 space-y-2 text-xs">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#B5693B] dark:text-[#E7C29B] block">2s Hook Rule (Auto-Injected)</span>
+            <p id="stratHookRule" class="text-[11px] leading-snug mt-0.5"></p>
+          </div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#B5693B] dark:text-[#E7C29B] block">Follow-Trigger &amp; Pinned Comment Rule</span>
+            <p id="stratCtaRule" class="text-[11px] leading-snug mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-black/5 dark:border-white/10">
+            <span class="text-[10px] font-bold text-muted">Schedule:</span>
+            <span id="stratScheduleText" class="text-[10px] font-extrabold"></span>
+            <span class="text-[10px] text-muted">•</span>
+            <span id="stratPart2Text" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300"></span>
+          </div>
+        </div>
+
+        <!-- Ready-to-Paste Bio Upgrade -->
+        <div class="surface-soft rounded-2xl p-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-muted">Suggested Profile Bio Upgrade</span>
+            <button id="btnCopyBio" type="button" class="px-2.5 py-1 rounded-xl btn-espresso text-[10px] font-bold flex items-center gap-1">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+              Copy Bio
+            </button>
+          </div>
+          <pre id="stratBioUpgrade" class="text-[11px] whitespace-pre-wrap font-sans leading-snug"></pre>
+        </div>
+
+        <!-- Next 3 Viral Reels Ready to Build -->
+        <div class="space-y-1.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Next 3 Viral Reels Ready to Build on Confirm</p>
+          <div id="stratNextBatch" class="space-y-2"></div>
+        </div>
+
+        <!-- Confirmation Controls -->
+        <div class="surface-soft rounded-2xl p-3 space-y-2 text-[11px]">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chkApplyRules" type="checkbox" checked class="w-4 h-4 accent-[#B5693B] rounded" />
+            <span class="font-semibold">Save Content Mix, Hook/CTA Rules &amp; Part-2 Thresholds</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chkGenerateBatch" type="checkbox" checked class="w-4 h-4 accent-[#B5693B] rounded" />
+            <span class="font-semibold">Generate the 3 Strategy Reels right now</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chkAutopilotBuild" type="checkbox" checked class="w-4 h-4 accent-[#B5693B] rounded" />
+            <span class="font-semibold">Full Autopilot: Auto-Approve &amp; start Video Maker automatically</span>
+          </label>
+        </div>
+
+        <button id="btnConfirmApplyStrategy" type="button" class="w-full py-3.5 rounded-2xl btn-espresso text-xs font-extrabold flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-md">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          Confirm &amp; Apply Full Strategy
+        </button>
+        <p id="stratAppliedMeta" class="text-[10px] text-center text-muted"></p>
       </div>
 
       <!-- Winning Topics (Double Down) -->
@@ -611,7 +695,36 @@
         audited_at: "Demo Preview • Tap Run Full Account Audit Now",
         account: { username: "rawverse.official", followers: 1, posts: 9, total_views: 420, avg_views: 46.7, total_likes: 18, total_comments: 3, total_shares: 5, total_saves: 7 },
         health_score: 54,
+        scorecard: {
+          hook_retention: 56,
+          follower_conversion: 24,
+          share_save_virality: 42,
+          niche_consistency: 64,
+          posting_rhythm: 78
+        },
         diagnosis: "Your Reels are publishing consistently, but early videos lacked a 2-second paradox hook and a clear reason to tap Follow at the end. Switching to 2D-in-3D toon stories with a nightly feedback loop will lift completion rate and follower conversion.",
+        proposed_strategy: {
+          strategy_id: "strat_demo_v1",
+          headline: "Pivot to Dark Psychology & Absurd True History Series",
+          owner_verdict: "I'm treating @rawverse.official like a high-retention storytelling brand: cutting slow intros, locking into 3 bingeable pillars, lowering Part-2 viral triggers for early growth, and launching a 3-Reel follower-magnet batch as soon as you confirm.",
+          bio_upgrade: "Mind-bending 60s 2D Animated True Stories 🧠\nDark Psychology • Weird History • Unseen Mysteries\n👇 Follow for tonight's new episode",
+          content_mix: [
+            { genre: "psychology", label: "Dark Psychology", share_pct: 50, why: "Highest save & friend-tag rate" },
+            { genre: "history", label: "Absurd True History", share_pct: 30, why: "Strongest 2-second paradox hook" },
+            { genre: "mystery", label: "Unsolved Mysteries", share_pct: 20, why: "Best Part-2 follow converter" }
+          ],
+          hook_rule: "Open every Reel in under 2 seconds with an impossible true paradox—zero greeting or slow buildup.",
+          cta_rule: "End Scene 8 with a cliffhanger follow reason + auto-post a polarizing HAAN/NAHI first comment.",
+          posting_schedule_ist: ["12:30 PM", "7:30 PM"],
+          daily_cadence: "2 Reels/day (IG Reels + YT Shorts)",
+          auto_part2_thresholds: { min_views: 300, min_likes: 15, min_comments: 3 },
+          next_batch_plan: [
+            { title: "The 3-Second Stare Trick", genre: "psychology", angle: "Why silent eye contact makes people confess the truth", hook: "Kisi se sach ugalwana ho toh bas 3 second chup reh jao!", why_it_grows_followers: "Viewers save & follow for daily mind tricks." },
+            { title: "The Bridge That Broke By Walking", genre: "history", angle: "How 74 soldiers marching in rhythm snapped a steel bridge", hook: "74 logon ke sirf chalne se ek pura loha bridge toot gaya!", why_it_grows_followers: "High replay value + shareability." },
+            { title: "The Elevator With No Floor 13", genre: "mystery", angle: "True hotel incident behind missing floor numbers", hook: "Duniya ke 85% hotels mein 13th floor hota hi kyun nahi hai?", why_it_grows_followers: "Triggers debate comments & Part 2 follows." }
+          ],
+          seven_day_targets: { target_views_per_reel: 1000, target_new_followers: 50, target_posts: 14 }
+        },
         winning_topics: [
           { topic: "Absurd True History Blunders", why_it_works: "Curiosity-gap facts drive 2x higher replays and shares.", suggested_genre: "history" },
           { topic: "Dark Psychology Everyday Traps", why_it_works: "Relatable mental hacks trigger high saves and friend tags.", suggested_genre: "psychology" },
@@ -632,6 +745,8 @@
           { caption: "Connect GitHub & tap Run Full Account Audit Now to load your real top Reels.", views: 0, likes: 0, shares: 0, saved: 0, engagement_score: 0 }
         ]
       },
+      strategyConfig: null,
+      strategySha: null,
       activeTab: "home",
       filter: "pending_approval",
       connected: false,
@@ -754,6 +869,18 @@
           }
         } catch (_) {
           // Keep existing/demo auditReport until first nightly audit runs
+        }
+
+        // 5. Live strategy_config.json (Confirmed Owner-Mode Strategy)
+        try {
+          const stratFile = await ghFetch("/contents/strategy_config.json");
+          if (stratFile && stratFile.content) {
+            state.strategyConfig = JSON.parse(b64DecodeUnicode(stratFile.content));
+            state.strategySha = stratFile.sha || null;
+          }
+        } catch (_) {
+          state.strategyConfig = null;
+          state.strategySha = null;
         }
 
         renderAll();
@@ -950,6 +1077,121 @@
       document.getElementById("auditAvgViews").textContent = acc.avg_views ?? 0;
       document.getElementById("auditEngagement").textContent = ((acc.total_likes || 0) + (acc.total_shares || 0) + (acc.total_saves || 0)).toLocaleString();
       document.getElementById("auditDiagnosis").textContent = rep.diagnosis || "Tap Run Full Account Audit Now to analyze your Instagram account.";
+
+      // 5-Pillar Account Examination Scorecard
+      const sc = rep.scorecard || {};
+      const pillarsMeta = [
+        { key: "hook_retention", label: "2s Hook Retention" },
+        { key: "follower_conversion", label: "Follower Conversion" },
+        { key: "share_save_virality", label: "Shares & Saves" },
+        { key: "niche_consistency", label: "Niche Focus" },
+        { key: "posting_rhythm", label: "Posting Rhythm" }
+      ];
+      const scEl = document.getElementById("auditScorecard");
+      if (scEl) {
+        scEl.innerHTML = pillarsMeta.map(m => {
+          const val = Math.max(0, Math.min(100, Number(sc[m.key] ?? 0)));
+          const barColor = val >= 70 ? "bg-emerald-500" : (val >= 45 ? "bg-[#B5693B]" : "bg-rose-500");
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-semibold">${m.label}</span>
+                <span class="font-extrabold">${val}/100</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full ${barColor} transition-all" style="width:${val}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Owner-Mode Strategy Package Card
+      const prop = rep.proposed_strategy || {};
+      const activeCfg = state.strategyConfig || {};
+      const isApplied = Boolean(
+        activeCfg.status === "applied" &&
+        (!prop.strategy_id || activeCfg.strategy_id === prop.strategy_id)
+      );
+      const stratBadge = document.getElementById("stratStatusBadge");
+      if (stratBadge) {
+        stratBadge.textContent = isApplied ? "Applied & Active" : "Pending Your Confirmation";
+        stratBadge.className = isApplied
+          ? "shrink-0 px-2.5 py-1 rounded-xl text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+          : "shrink-0 px-2.5 py-1 rounded-xl text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300";
+      }
+      const hlEl = document.getElementById("stratHeadline");
+      if (hlEl) hlEl.textContent = prop.headline || "Run Full Account Audit to generate your Owner Strategy";
+      const ovEl = document.getElementById("stratOwnerVerdict");
+      if (ovEl) ovEl.textContent = prop.owner_verdict || "Tap Run Full Account Audit Now so the AI examines every Reel and prepares a ready-to-apply plan.";
+
+      const tRow = document.getElementById("stratTargetsRow");
+      const tg = prop.seven_day_targets || {};
+      if (tRow) {
+        tRow.innerHTML = `
+          <div class="surface-soft rounded-2xl p-2 text-center">
+            <p class="text-[9px] font-bold uppercase text-muted">7d Avg Views</p>
+            <p class="text-sm font-extrabold mt-0.5">${(tg.target_views_per_reel ?? 1000).toLocaleString()}</p>
+          </div>
+          <div class="surface-soft rounded-2xl p-2 text-center">
+            <p class="text-[9px] font-bold uppercase text-muted">7d Followers</p>
+            <p class="text-sm font-extrabold mt-0.5 text-emerald-600 dark:text-emerald-400">+${tg.target_new_followers ?? 50}</p>
+          </div>
+          <div class="surface-soft rounded-2xl p-2 text-center">
+            <p class="text-[9px] font-bold uppercase text-muted">7d Posts</p>
+            <p class="text-sm font-extrabold mt-0.5">${tg.target_posts ?? 14}</p>
+          </div>
+        `;
+      }
+
+      const mixEl = document.getElementById("stratContentMix");
+      if (mixEl) {
+        const mix = prop.content_mix || [];
+        mixEl.innerHTML = mix.length ? mix.map(m => `
+          <div class="surface-soft rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold truncate">${escapeHtml(m.label || m.genre || "")}</p>
+              <p class="text-[10px] text-muted truncate">${escapeHtml(m.why || "")}</p>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-lg btn-espresso text-[10px] font-extrabold">${Number(m.share_pct || 0)}%</span>
+          </div>
+        `).join("") : '<p class="text-xs text-muted">Content mix appears after your first audit.</p>';
+      }
+
+      const hookRuleEl = document.getElementById("stratHookRule");
+      if (hookRuleEl) hookRuleEl.textContent = prop.hook_rule || "2-second paradox hook with zero intro.";
+      const ctaRuleEl = document.getElementById("stratCtaRule");
+      if (ctaRuleEl) ctaRuleEl.textContent = prop.cta_rule || "Natural follow trigger in Scene 8 + auto first comment.";
+      const schedEl = document.getElementById("stratScheduleText");
+      if (schedEl) schedEl.textContent = (prop.posting_schedule_ist || ["12:30 PM", "7:30 PM"]).join(" & ") + (prop.daily_cadence ? ` (${prop.daily_cadence})` : "");
+      const p2El = document.getElementById("stratPart2Text");
+      const p2 = prop.auto_part2_thresholds || { min_views: 300, min_likes: 15, min_comments: 3 };
+      if (p2El) p2El.textContent = `Auto Part 2: ${p2.min_views}+ views / ${p2.min_likes}+ likes`;
+
+      const bioEl = document.getElementById("stratBioUpgrade");
+      if (bioEl) bioEl.textContent = prop.bio_upgrade || "Run audit to generate a high-converting bio.";
+
+      const batchEl = document.getElementById("stratNextBatch");
+      if (batchEl) {
+        const batch = prop.next_batch_plan || [];
+        batchEl.innerHTML = batch.length ? batch.map((b, idx) => `
+          <div class="surface-soft rounded-2xl p-3 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-extrabold truncate">${idx + 1}. ${escapeHtml(b.title || "")}</p>
+              <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[#B5693B]/15 text-[#B5693B] dark:text-[#E7C29B] text-[9px] font-extrabold uppercase">${escapeHtml(b.genre || "story")}</span>
+            </div>
+            <p class="text-[11px] font-semibold italic">"${escapeHtml(b.hook || "")}"</p>
+            <p class="text-[10px] text-muted leading-snug">${escapeHtml(b.why_it_grows_followers || b.angle || "")}</p>
+          </div>
+        `).join("") : '<p class="text-xs text-muted">Run audit to prepare the next 3 viral Reel blueprints.</p>';
+      }
+
+      const metaEl = document.getElementById("stratAppliedMeta");
+      if (metaEl) {
+        metaEl.textContent = isApplied
+          ? `Confirmed & applied on ${activeCfg.applied_at || "GitHub"} — AI Manager is actively running this strategy.`
+          : "Tap once to save these rules to GitHub and launch your AI Manager automatically.";
+      }
 
       const winEl = document.getElementById("auditWinningTopics");
       const wins = rep.winning_topics || [];
@@ -1206,6 +1448,108 @@
       document.getElementById("btnGenerateTopic").addEventListener("click", runTopicScripts);
       document.getElementById("btnRunMaker").addEventListener("click", () => triggerWorkflow("video_maker.yml", "Build AI Videos"));
       document.getElementById("btnRunNightlyAudit").addEventListener("click", () => triggerWorkflow("nightly_audit.yml", "Full Account Growth Audit"));
+
+      const btnCopyBio = document.getElementById("btnCopyBio");
+      if (btnCopyBio) {
+        btnCopyBio.addEventListener("click", () => {
+          const bioTxt = (state.auditReport && state.auditReport.proposed_strategy && state.auditReport.proposed_strategy.bio_upgrade) || "";
+          if (!bioTxt) { showToast("Run an audit first to generate a bio."); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(bioTxt).catch(() => {});
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = bioTxt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          showToast("Copied suggested Instagram Bio!");
+        });
+      }
+
+      const btnConfirmStrat = document.getElementById("btnConfirmApplyStrategy");
+      if (btnConfirmStrat) {
+        btnConfirmStrat.addEventListener("click", async () => {
+          const rep = state.auditReport || {};
+          const prop = rep.proposed_strategy || {};
+          if (!prop.headline) {
+            showToast("Run Full Account Audit first to build a strategy.");
+            return;
+          }
+          const applyRules = document.getElementById("chkApplyRules")?.checked !== false;
+          const genBatch = document.getElementById("chkGenerateBatch")?.checked !== false;
+          const autoBuild = document.getElementById("chkAutopilotBuild")?.checked !== false;
+
+          const nowStr = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour12: true });
+          const cfgPayload = {
+            strategy_id: prop.strategy_id || ("strat_" + Date.now()),
+            status: "applied",
+            applied_at: nowStr + " IST",
+            auto_approve: autoBuild,
+            headline: prop.headline,
+            owner_verdict: prop.owner_verdict || "",
+            bio_upgrade: prop.bio_upgrade || "",
+            content_mix: prop.content_mix || [],
+            hook_rule: prop.hook_rule || "",
+            cta_rule: prop.cta_rule || "",
+            posting_schedule_ist: prop.posting_schedule_ist || [],
+            daily_cadence: prop.daily_cadence || "",
+            auto_part2_thresholds: prop.auto_part2_thresholds || { min_views: 300, min_likes: 15, min_comments: 3 },
+            topics_to_avoid: rep.topics_to_avoid || [],
+            next_batch_plan: prop.next_batch_plan || []
+          };
+
+          if (!state.connected) {
+            state.strategyConfig = cfgPayload;
+            renderAll();
+            showToast("Strategy confirmed in Demo Mode! Connect GitHub to run it live.");
+            return;
+          }
+
+          const origHtml = btnConfirmStrat.innerHTML;
+          btnConfirmStrat.disabled = true;
+          btnConfirmStrat.textContent = "Applying Owner Strategy...";
+          try {
+            if (applyRules) {
+              let existingSha = state.strategySha;
+              try {
+                const cur = await ghFetch("/contents/strategy_config.json");
+                if (cur && cur.sha) existingSha = cur.sha;
+              } catch (_) {}
+              const body = {
+                message: `Owner Strategy Confirmed: ${prop.headline}`,
+                content: b64EncodeUnicode(JSON.stringify(cfgPayload, null, 2))
+              };
+              if (existingSha) body.sha = existingSha;
+              const putRes = await ghFetch("/contents/strategy_config.json", {
+                method: "PUT",
+                body: JSON.stringify(body)
+              });
+              state.strategyConfig = cfgPayload;
+              state.strategySha = putRes && putRes.content ? putRes.content.sha : existingSha;
+            }
+            if (genBatch) {
+              await triggerWorkflow("ai_manager.yml", autoBuild ? "Owner Strategy + Full Autopilot" : "Owner Strategy Script Batch", {
+                topic: "",
+                genre: "auto",
+                apply_strategy: "true",
+                auto_approve: autoBuild ? "true" : "false"
+              });
+            }
+            renderAll();
+            showToast(autoBuild
+              ? "Strategy applied! Scripts → 2D Videos → IG & YT Shorts running on autopilot."
+              : "Strategy applied! Your 3 new scripts are generating now.");
+          } catch (err) {
+            showToast(`Failed to apply strategy: ${err.message}`);
+          } finally {
+            btnConfirmStrat.disabled = false;
+            btnConfirmStrat.innerHTML = origHtml;
+            if (window.lucide) lucide.createIcons();
+          }
+        });
+      }
       document.getElementById("btnRunPublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Publish Instagram Reel"));
       document.getElementById("btnQueuePublish").addEventListener("click", () => triggerWorkflow("daily_reels.yml", "Publish Instagram Reel"));
       document.getElementById("btnQueueRefresh").addEventListener("click", () => syncAllLive(false));
